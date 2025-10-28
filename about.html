@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>About – IEAC IIT Bombay</title>
+
+<style>
+  :root{
+    --ink:#0b3d73; --accent:#1e8d3a; --line:#e9edf3; --brand:#eef6ff; --ring:#d97706;
+    --muted:#64748b; --maxw:1100px; --pad:clamp(10px,2.2vw,18px);
+    --orange:#f59e0b; --lightorange:#fff7ed;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{font:400 16px/1.65 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#1f2937;background:#fff}
+  a{color:inherit; text-decoration:none}
+  img{max-width:100%; height:auto; display:block}
+
+  /* ===== NAV ===== */
+  .nav{border-bottom:1px solid var(--line); background:#fff; position:sticky; top:0; z-index:30}
+  .nav .row{max-width:1000px; margin:0 auto; padding:10px var(--pad); display:flex; align-items:center; gap:14px}
+  .nav .brand img{height:52px}
+  .links{margin-left:auto; display:flex; gap:20px; font-weight:800; color:#334155}
+  .links a:hover,.links a.active{color:var(--ink)}
+  @media (max-width:680px){ .links{display:none} }
+
+  /* ===== TITLE BAND ===== */
+  .infobar{background:var(--brand); border-bottom:1px solid var(--line)}
+  .infobar .row{
+    max-width:var(--maxw); margin:0 auto; padding:12px var(--pad);
+    display:grid; grid-template-columns:minmax(120px,1fr) auto minmax(120px,1fr);
+    align-items:center; gap:18px;
+  }
+  .logo-badge{
+    background:#fff; border-radius:14px; padding:10px 12px;
+    box-shadow:0 8px 18px rgba(0,0,0,.08);
+    display:flex; justify-content:center;
+  }
+  .logo{height:72px}
+  .title{text-align:center; line-height:1.2}
+  .title .main{
+    font-weight:900; color:var(--ink);
+    font-size:clamp(26px,3.2vw,36px);
+  }
+  .title .sub{
+    margin-top:6px; color:var(--accent); font-weight:800;
+    font-size:clamp(16px,2.3vw,22px);
+  }
+  @media (max-width:760px){
+    .infobar .row{grid-template-columns:1fr; text-align:center}
+    .logo-badge{justify-self:center}
+  }
+
+  /* ===== PAGE WRAP ===== */
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:12px var(--pad)}
+
+  /* ===== HERO PHOTO ===== */
+  .photo-card{width:100%; margin:8px auto 12px; background:#fff; border:3px solid #ff9e1b; box-shadow:0 6px 16px rgba(0,0,0,.12); overflow:hidden; border-radius:10px}
+  .top-img{width:100%; height:380px; object-fit:cover; object-position:center top}
+  .caption{text-align:center; font-size:.95rem; color:#555; margin:10px 0 6px}
+
+  /* ===== CONTENT CARDS ===== */
+  h2.section-title{color:var(--ink); margin:26px 0 12px; font-weight:900; letter-spacing:.2px}
+  .section{scroll-margin-top:90px}
+  .content-card{background:#fff; border:1px solid #eef2f7; border-radius:16px; padding:20px 18px; box-shadow:0 6px 18px rgba(2,8,20,.06)}
+  .content-card ul{margin:8px 0 0 20px}
+  .eyebrow{display:inline-block; font-weight:900; letter-spacing:.4px; color:var(--ink)}
+
+  /* ===== AUDIT MILESTONES (KISEM look) ===== */
+  .protocol {margin:40px 0;}
+  .protocol .card{background:#fff;border:1px solid #eef2f7;border-radius:16px;padding:24px 18px;box-shadow:0 6px 18px rgba(2,8,20,.06)}
+  .protocol h2{text-align:center;color:var(--ink);font-weight:900;margin:0 0 6px}
+  .protocol .lead{text-align:center;color:#475569;font-weight:600;margin:0 0 20px}
+
+  .protocol-line{
+    position:relative;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:24px;margin:16px 0 6px;
+  }
+  .protocol-line::before{
+    content:"";position:absolute;top:50%;left:8%;right:8%;height:3px;background:#fde68a;border-radius:99px;box-shadow:0 0 0 1px #fcd34d inset;
+  }
+  .step{position:relative;text-align:center;flex:1 1 120px;z-index:2}
+  .circle{
+    width:84px;height:84px;margin:0 auto 10px;background:var(--orange);
+    border-radius:999px;display:flex;align-items:center;justify-content:center;color:#fff;
+    font:900 22px/1 system-ui;box-shadow:0 0 0 6px #fff inset, 0 0 0 2px #f59e0b inset, 0 6px 16px rgba(245,158,11,.35);
+  }
+  .step h4{margin:4px 0 2px;font:900 13px/1 system-ui;color:#b45309}
+  .step p{margin:2px 0 0;font:800 14px/1.25 system-ui;color:#0b3d73}
+  @media(max-width:760px){
+    .protocol-line{flex-direction:column;gap:28px}
+    .protocol-line::before{display:none}
+  }
+
+  /* ===== METHODOLOGY ===== */
+  .methodology .intro{margin-bottom:14px; color:#374151; font-weight:600}
+  .steps{display:grid; gap:14px; grid-template-columns:repeat(2, minmax(0,1fr))}
+  @media (max-width:760px){ .steps{grid-template-columns:1fr} }
+  .stepbox{background:#fff; border:1px solid #eef2f7; border-radius:14px; padding:14px; box-shadow:0 6px 14px rgba(2,8,23,.06)}
+  .stepbox h3{margin:0; color:var(--ink); font:800 16.5px/1.25 system-ui}
+
+  /* ===== TEAM ===== */
+  .team-section{margin:40px auto}
+  .team-intro{text-align:center; margin:-6px auto 18px; color:var(--muted); max-width:760px}
+  .group-title{margin:18px 0 10px; font:800 18px/1.2 system-ui; color:#0f172a; display:flex; align-items:center; gap:10px}
+  .group-title::after{content:""; flex:1; height:1px; background:var(--line)}
+  .team-grid{display:grid; gap:22px; grid-template-columns:repeat(3, minmax(0,1fr))}
+  @media (max-width:1000px){ .team-grid{grid-template-columns:repeat(2, minmax(0,1fr))} }
+  @media (max-width:640px){ .team-grid{grid-template-columns:1fr} }
+  .card{background:#fff; border:1px solid #e9edf3; border-radius:16px; padding:18px; text-align:center; box-shadow:0 6px 14px rgba(2,8,23,.06); transition:transform .25s ease, box-shadow .25s ease}
+  .card:hover{transform:translateY(-4px); box-shadow:0 12px 24px rgba(2,8,23,.1)}
+  .team-photo{width:148px; height:148px; border-radius:50%; object-fit:cover; object-position:center top; margin:4px auto 12px; border:3px solid #ff9e1b}
+  .name{margin:0; font:800 16.5px/1.25 system-ui; color:#0b3d73}
+  .role{margin:6px 0 0; font:600 13.5px/1.35 system-ui; color:#475569}
+  .chips{margin-top:8px; display:flex; gap:6px; justify-content:center; flex-wrap:wrap}
+  .chip{background:#f1f5f9; border:1px solid #e5e7eb; color:#0f172a; border-radius:999px; padding:4px 10px; font-weight:700; font-size:12px}
+  .link-row{display:inline-flex; gap:8px; margin:10px 0 0 0; flex-wrap:wrap; vertical-align:middle}
+  .link-badge{display:inline-flex; align-items:center; gap:6px; padding:6px 10px; border-radius:999px; border:1px solid #e5e7eb; background:#fff; color:#0b3d73; font-weight:700; font-size:12.5px}
+  .icon-16{width:16px; height:16px}
+  .btn-more{display:inline-flex; align-items:center; margin:10px 8px 0 0; padding:9px 12px; border-radius:10px; border:1px solid #e5e7eb; background:#0b3d73; color:#fff; font-weight:700; cursor:pointer}
+  @media (max-width:480px){ .btn-more,.link-row{display:block; margin:10px auto 0} }
+
+  /* ===== MODAL ===== */
+  .modal-backdrop{position:fixed; inset:0; background:rgba(2,8,23,.55); display:none; align-items:center; justify-content:center; z-index:9999}
+  .modal{width:min(760px, calc(100% - 28px)); background:#fff; border-radius:16px; border:1px solid #e5e7eb; box-shadow:0 20px 50px rgba(2,8,23,.25); overflow:hidden}
+  .modal-head{display:flex; align-items:center; gap:14px; padding:16px 18px; border-bottom:1px solid #eef2f7; background:#f8fafc}
+  .modal-head img{ width:60px; height:60px; border-radius:50%; object-fit:cover; object-position:center top; border:3px solid #ff9e1b }
+  .modal-title{ font:800 18px/1.2 system-ui; color:#0b3d73 }
+  .modal-sub{ color:#475569; font-weight:600 }
+  .modal-body{ padding:16px 18px; color:#374151 }
+  .modal-foot{ padding:12px 18px; border-top:1px solid #eef2f7; display:flex; justify-content:space-between; align-items:center }
+  .modal-close{ background:#fff; color:#0b3d73; border:1px solid #e5e7eb; border-radius:8px; padding:8px 12px; font-weight:700; cursor:pointer }
+  .modal-backdrop.show{ display:flex }
+  .modal-link{ color:#2563eb; font-weight:800; text-decoration:none; border-bottom:1px dashed #93c5fd }
+  .modal-link:hover{ text-decoration:underline }
+
+  /* ===== CONTACT ===== */
+  .contact-wrap{margin:40px 0 60px; padding:22px 18px; background:#fff; border-radius:14px; box-shadow:0 8px 22px rgba(2,8,20,.06)}
+  .contact-head{display:flex; align-items:baseline; gap:10px; margin-bottom:8px}
+  .contact-head h2{margin:0; color:#d97706; font-weight:900; font-size:clamp(18px,2.2vw,22px)}
+  .contact-sub{margin:0 0 14px; color:#374151; font-weight:600}
+  .contact-grid{display:grid; grid-template-columns:1.35fr .65fr; gap:16px; align-items:stretch}
+  .map-iframe{width:100%; height:100%; min-height:420px; border:0; border-radius:10px; box-shadow:0 6px 14px rgba(0,0,0,.08)}
+  .map-link{display:inline-block; margin-top:8px; color:#2563eb; font-weight:700}
+  .map-link:hover{text-decoration:underline}
+  .contact-card{background:#fff; border:1px solid #eef2f7; border-radius:12px; padding:14px; height:100%; display:flex; flex-direction:column; justify-content:center}
+  .contact-item{display:flex; gap:10px; margin:10px 0; align-items:flex-start}
+  .contact-ico{font-size:20px; line-height:1; margin-top:2px}
+  .contact-item strong{display:block; color:#0b3d73}
+  .contact-item a{color:#2563eb}
+  @media (max-width:640px){ .top-img{height:220px} .contact-grid{grid-template-columns:1fr} .map-iframe{min-height:280px} .contact-card{height:auto; justify-content:flex-start} }
+
+  /* ===== KISEM anchor highlight ===== */
+  #kisem{scroll-margin-top:90px}
+  #kisem:target .content-card{animation:flash 2s ease}
+  @keyframes flash{
+    0%{box-shadow:0 0 0 0 rgba(255,166,0,0.6)}
+    50%{box-shadow:0 0 25px 10px rgba(255,166,0,0.4)}
+    100%{box-shadow:0 0 0 0 rgba(255,166,0,0)}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== NAV ===== -->
+<nav class="nav" aria-label="Primary">
+  <div class="row">
+    <div class="brand">
+      <img class="ieac" src="image/Ieac.jpeg" alt="IEAC">
+    </div>
+    <div class="links">
+      <a href="index.html">Home</a>
+      <a class="active" href="about.html">About</a>
+      <a href="services.html">Services</a>
+      <a href="events.html">Events</a>
+      <a href="ourreach.html">Our Reach</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ===== TITLE BAND ===== -->
+<section class="infobar" role="banner">
+  <div class="row">
+    <div class="logo-badge"><img class="logo" src="image/Ieac.jpeg" alt="IEAC logo"></div>
+    <div class="title">
+      <div class="main">Industrial Energy Assessment Cell (IEAC)</div>
+      <div class="sub">Indian Institute of Technology Bombay</div>
+    </div>
+    <div class="logo-badge"><img class="logo" src="image/iitb.jpg" alt="IIT Bombay logo"></div>
+  </div>
+</section>
+
+<main class="wrap">
+  <!-- HERO -->
+  <div class="photo-card">
+    <img src="image/team.JPG" alt="IEAC Team — KISEM Annual Meet 2024" class="top-img" loading="lazy">
+  </div>
+  <div class="caption">IEAC Team — KISEM Annual Meet 2024</div>
+
+  <!-- MISSION -->
+  <section class="section">
+    <h2 class="section-title">Our Mission</h2>
+    <div class="content-card">
+      <p>The <strong class="eyebrow">Industrial Energy Assessment Cell (IEAC), IIT Bombay</strong> is dedicated to enhancing energy efficiency, reducing operational costs, and driving sustainability in industries through professional walk-through and detailed energy assessments.</p>
+      <p>Building on the foundation established at IIT Madras, IEAC has successfully executed <strong>90+ detailed assessments</strong> and <strong>140+ walk-throughs</strong>, enabling potential savings of over <strong>₹120 crores</strong> with more than <strong>70%</strong> of recommendations implemented.</p>
+    </div>
+  </section>
+
+  <!-- KISEM -->
+  <section class="section" id="kisem">
+    <h2 class="section-title">Kotak-IITM Save Energy Mission (KISEM)</h2>
+    <div class="content-card">
+      <p>Supported by <strong>Kotak Mahindra Bank</strong> under its CSR initiative, KISEM empowers MSMEs to embrace energy-efficient practices. Through this initiative, IEAC delivers assessments at no service charge, ensuring accessibility for industries committed to sustainability. Industries are expected to assign a coordinator and extend basic local hospitality during audits.</p>
+      <ul>
+        <li><b>Micro:</b> ≤ ₹1 Cr investment, ≤ ₹5 Cr turnover</li>
+        <li><b>Small:</b> ≤ ₹10 Cr investment, ≤ ₹50 Cr turnover</li>
+        <li><b>Medium:</b> ≤ ₹50 Cr investment, ≤ ₹250 Cr turnover</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== AUDIT MILESTONES (KISEM style) ===== -->
+  <section class="protocol" id="milestones">
+    <div class="card">
+      <h2>Audit Milestones</h2>
+      <p class="lead">A concise view of our audit and accreditation journey.</p>
+      <div class="protocol-line">
+        <div class="step">
+          <div class="circle">01</div>
+          <h4>2022</h4>
+          <p>KISEM Audit</p>
+        </div>
+        <div class="step">
+          <div class="circle">02</div>
+          <h4>2023</h4>
+          <p>PhD Audit</p>
+        </div>
+        <div class="step">
+          <div class="circle">03</div>
+          <h4>2024</h4>
+          <p>Building Audit</p>
+        </div>
+        <div class="step">
+          <div class="circle">04</div>
+          <h4>2025</h4>
+          <p>GHG Accounting &amp; Verification</p>
+        </div>
+        <div class="step">
+          <div class="circle">05</div>
+          <h4>2025</h4>
+          <p>AEEE Empanelment</p>
+        </div>
+        <div class="step">
+          <div class="circle">06</div>
+          <h4>Jul 2025</h4>
+          <p>SLP Course</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== OUR METHODOLOGY ===== -->
+  <section class="section methodology" id="methodology">
+    <h2 class="section-title">Our Methodology</h2>
+    <div class="content-card">
+      <p class="intro">Our methodology is a systematic journey encompassing pre-assessment groundwork, on-site walk-throughs, in-depth detailed analyses, and proactive follow-ups.</p>
+
+      <div class="steps">
+        <div class="stepbox"><h3>Pre-Assessment</h3><p>Initial information gathering with the involvement of plant personnel, baseline data collection, and analysis to identify major energy use areas and potential improvement opportunities.</p></div>
+        <div class="stepbox"><h3>Walk-Through Assessment</h3><p>On-site inspections and observations to understand real-time energy usage patterns, equipment conditions, and operational practices; identification of quick-wins and safety concerns.</p></div>
+        <div class="stepbox"><h3>Detailed Assessment</h3><p>In-depth measurements and analysis of systems (electrical, thermal, utilities), performance benchmarking, and techno-economic evaluation of efficiency upgrades with a clear implementation roadmap.</p></div>
+        <div class="stepbox"><h3>Follow-up Actions</h3><p>Support for implementing recommendations, monitoring post-implementation performance, and ensuring continuous optimization for sustained energy-efficiency gains.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TEAM ===== -->
+  <section class="section team-section" id="our-team" aria-labelledby="team-heading">
+    <h2 id="team-heading" class="section-title" style="text-align:center;">Our Team</h2>
+    <p class="team-intro">IEAC brings together faculty leadership and a multidisciplinary team with hands-on sector experience in <strong>industrial energy efficiency</strong>, <strong>demand-side management</strong>, and <strong>GHG accounting</strong>. Explore profiles and detailed credentials below.</p>
+
+    <div class="group-title">Faculty</div>
+    <div class="team-grid" role="list">
+      <!-- 1. Mani -->
+      <article class="card" role="listitem">
+        <img src="image/prof/Prof.%20Mani%20Bhushan.jpeg" alt="Prof. Mani Bhushan" class="team-photo" loading="lazy">
+        <h3 class="name">Prof. Mani Bhushan</h3><p class="role">Professor</p>
+        <div class="chips"><span class="chip">Chemical Engg.</span><span class="chip">Faculty</span></div>
+        <button class="btn-more" data-person="mani">Research interests</button>
+        <div class="link-row">
+          <a class="link-badge" href="https://www.che.iitb.ac.in/faculty-page/mani-bhushan" target="_blank" rel="noopener">
+            <svg class="icon-16" viewBox="0 0 24 24"><path fill="currentColor" d="M14 3h7v7h-2V6.41l-9.29 9.3-1.42-1.42 9.3-9.29H14V3Z"/></svg> Faculty Page
+          </a>
+        </div>
+      </article>
+
+      <!-- 2. Vivek -->
+      <article class="card" role="listitem">
+        <img src="image/prof/Prof.%20Vivek%20Agarwal.jpeg" alt="Prof. Vivek Agarwal" class="team-photo" loading="lazy">
+        <h3 class="name">Prof. Vivek Agarwal</h3><p class="role">Professor</p>
+        <div class="chips"><span class="chip">Electrical Engg.</span><span class="chip">Faculty</span></div>
+        <button class="btn-more" data-person="vivek">Research interests</button>
+        <div class="link-row">
+          <a class="link-badge" href="https://www.ee.iitb.ac.in/web/people/vivek-agarwal/" target="_blank" rel="noopener">
+            <svg class="icon-16" viewBox="0 0 24 24"><path fill="currentColor" d="M14 3h7v7h-2V6.41l-9.29 9.3-1.42-1.42 9.3-9.29H14V3Z"/></svg> Faculty Page
+          </a>
+        </div>
+      </article>
+
+      <!-- 3. Anish -->
+      <article class="card" role="listitem">
+        <img src="image/prof/Prof.%20Anish%20Modi.jpeg" alt="Prof. Anish Modi" class="team-photo" loading="lazy">
+        <h3 class="name">Prof. Anish Modi</h3><p class="role">Associate Professor</p>
+        <div class="chips"><span class="chip">Energy Sci. & Engg.</span><span class="chip">Faculty</span></div>
+        <button class="btn-more" data-person="anish">Research interests</button>
+        <div class="link-row">
+          <a class="link-badge" href="https://www.ese.iitb.ac.in/faculty/anish-modi" target="_blank" rel="noopener">
+            <svg class="icon-16" viewBox="0 0 24 24"><path fill="currentColor" d="M14 3h7v7h-2V6.41l-9.29 9.3-1.42-1.42 9.3-9.29H14V3Z"/></svg> Faculty Page
+          </a>
+        </div>
+      </article>
+
+      <!-- 4. Upendra -->
+      <article class="card" role="listitem">
+        <img src="image/prof/Prof.%20Upendra%20Bhandarkar.jpeg" alt="Prof. Upendra Bhandarkar" class="team-photo" loading="lazy">
+        <h3 class="name">Prof. Upendra Bhandarkar</h3>
+        <p class="role">Professor</p>
+        <div class="chips"><span class="chip">Mechanical Engg.</span><span class="chip">Faculty</span></div>
+        <button class="btn-more" data-person="upendra">Research interests</button>
+        <div class="link-row">
+          <a class="link-badge" href="https://www.me.iitb.ac.in/faculty/prof-u-v-bhandarkar" target="_blank" rel="noopener">
+            <svg class="icon-16" viewBox="0 0 24 24"><path fill="currentColor" d="M14 3h7v7h-2V6.41l-9.29 9.3-1.42-1.42 9.3-9.29H14V3Z"/></svg> Faculty Page
+          </a>
+        </div>
+      </article>
+
+      <!-- 5. Sanjay -->
+      <article class="card" role="listitem">
+        <img src="image/prof/Prof.%20Sanjay%20Mahajani.jpeg" alt="Prof. Sanjay M Mahajani" class="team-photo" loading="lazy">
+        <h3 class="name">Prof. Sanjay M Mahajani</h3><p class="role">Professor</p>
+        <div class="chips"><span class="chip">Chemical Engg.</span><span class="chip">Faculty</span></div>
+        <button class="btn-more" data-person="sanjay">Research interests</button>
+        <div class="link-row">
+          <a class="link-badge" href="https://www.che.iitb.ac.in/faculty-page/sanjay-m-mahajani" target="_blank" rel="noopener">
+            <svg class="icon-16" viewBox="0 0 24 24"><path fill="currentColor" d="M14 3h7v7h-2V6.41l-9.29 9.3-1.42-1.42 9.3-9.29H14V3Z"/></svg> Faculty Page
+          </a>
+        </div>
+      </article>
+    </div>
+
+    <!-- Energy Assessment Team -->
+    <div class="group-title" style="margin-top:28px;">Energy Assessment Team</div>
+    <div class="team-grid" role="list">
+
+      <article class="card" role="listitem">
+        <img src="image/team/sreekanth_pk.jpeg" alt="Sreekanth PK" class="team-photo" loading="lazy">
+        <h3 class="name">Mr. Sreekanth P K</h3>
+        <p class="role">Lead Energy Associate</p>
+        <div class="chips"><span class="chip">BEE_CEA</span><span class="chip">Steam Engineer</span><span class="chip">EnMS</span><span class="chip">GHG Verifier</span><span class="chip">14+ yrs</span></div>
+        <button class="btn-more" data-person="sreekanth">Read more</button>
+        <div class="link-row">
+          <a class="link-badge" href="https://www.linkedin.com/in/sreekanth-p-k-42262539" target="_blank" rel="noopener">
+            <svg class="icon-16" viewBox="0 0 34 34"><path fill="#0A66C2" d="M34 34H0V0h34z"/><path fill="#fff" d="M10.06 12.33H5.74v16h4.32v-16zm-2.16-7.11a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM28.25 28.33h-4.16v-7.77c0-1.85-.66-3.12-2.31-3.12-1.26 0-2.02.85-2.35 1.68-.12.28-.15.67-.15 1.06v8.15h-4.16s.05-13.24 0-14.62h4.16v2.07c.55-.85 1.54-2.07 3.75-2.07 2.73 0 5.22 1.78 5.22 5.61v9.01z"/></svg> LinkedIn
+          </a>
+        </div>
+      </article>
+
+      <article class="card" role="listitem">
+        <img src="image/team/bhakti_waghela.jpeg" alt="Bhakti Waghela" class="team-photo" loading="lazy">
+        <h3 class="name">Ms. Bhakti Waghela</h3>
+        <p class="role">Energy Assessment Engineer</p>
+        <div class="chips"><span class="chip">3+ yrs</span><span class="chip">GHG Verifier</span></div>
+        <button class="btn-more" data-person="bhakti">Read more</button>
+        <div class="link-row">
+          <a class="link-badge" href="https://www.linkedin.com/in/bhakti-waghela-" target="_blank" rel="noopener">
+            <svg class="icon-16" viewBox="0 0 34 34"><path fill="#0A66C2" d="M34 34H0V0h34z"/><path fill="#fff" d="M10.06 12.33H5.74v16h4.32v-16zm-2.16-7.11a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM28.25 28.33h-4.16v-7.77c0-1.85-.66-3.12-2.31-3.12-1.26 0-2.02.85-2.35 1.68-.12.28-.15.67-.15 1.06v8.15h-4.16s.05-13.24 0-14.62h4.16v2.07c.55-.85 1.54-2.07 3.75-2.07 2.73 0 5.22 1.78 5.22 5.61v9.01z"/></svg> LinkedIn
+          </a>
+        </div>
+      </article>
+
+      <article class="card" role="listitem">
+        <img src="image/team/Prathamesh%20Nitin%20Patkar.jpg" alt="Prathamesh Nitin Patkar" class="team-photo" loading="lazy">
+        <h3 class="name">Mr. Prathamesh Nitin Patkar</h3>
+        <p class="role">Energy Assessment Engineer</p>
+        <div class="chips"><span class="chip">6+ yrs</span></div>
+        <button class="btn-more" data-person="prathamesh">Read more</button>
+        <div class="link-row">
+          <a class="link-badge" href="https://www.linkedin.com/in/prathamesh-patkar-14a751195?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" rel="noopener">
+            <svg class="icon-16" viewBox="0 0 34 34"><path fill="#0A66C2" d="M34 34H0V0h34z"/><path fill="#fff" d="M10.06 12.33H5.74v16h4.32v-16zm-2.16-7.11a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM28.25 28.33h-4.16v-7.77c0-1.85-.66-3.12-2.31-3.12-1.26 0-2.02.85-2.35 1.68-.12.28-.15.67-.15 1.06v8.15h-4.16s.05-13.24 0-14.62h4.16v2.07c.55-.85 1.54-2.07 3.75-2.07 2.73 0 5.22 1.78 5.22 5.61v9.01z"/></svg> LinkedIn
+          </a>
+        </div>
+      </article>
+
+      <article class="card" role="listitem">
+        <img src="image/team/Nidhin%20Narayanan.jpeg" alt="Nidhin Narayanan" class="team-photo" loading="lazy">
+        <h3 class="name">Mr. Nidhin Narayanan</h3>
+        <p class="role">Energy Assessment Engineer</p>
+        <div class="chips"><span class="chip">2+ yrs</span><span class="chip">EnMS</span></div>
+        <button class="btn-more" data-person="nidhin">Read more</button>
+        <div class="link-row">
+          <a class="link-badge" href="https://www.linkedin.com/in/nidhinpnarayanan" target="_blank" rel="noopener">
+            <svg class="icon-16" viewBox="0 0 34 34"><path fill="#0A66C2" d="M34 34H0V0h34z"/><path fill="#fff" d="M10.06 12.33H5.74v16h4.32v-16zm-2.16-7.11a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM28.25 28.33h-4.16v-7.77c0-1.85-.66-3.12-2.31-3.12-1.26 0-2.02.85-2.35 1.68-.12.28-.15.67-.15 1.06v8.15h-4.16s.05-13.24 0-14.62h4.16v2.07c.55-.85 1.54-2.07 3.75-2.07 2.73 0 5.22 1.78 5.22 5.61v9.01z"/></svg> LinkedIn
+          </a>
+        </div>
+      </article>
+
+      <article class="card" role="listitem">
+        <img src="image/team/arun_remesh.jpeg" alt="Arun Remesh" class="team-photo" loading="lazy">
+        <h3 class="name">Mr. Arun Remesh</h3>
+        <p class="role">Energy Assessment Engineer</p>
+        <div class="chips"><span class="chip">2+ yrs</span><span class="chip">EnMS</span></div>
+        <button class="btn-more" data-person="arun">Read more</button>
+        <div class="link-row">
+          <a class="link-badge" href="https://www.linkedin.com/in/arun-remesh-2bb843277" target="_blank" rel="noopener">
+            <svg class="icon-16" viewBox="0 0 34 34"><path fill="#0A66C2" d="M34 34H0V0h34z"/><path fill="#fff" d="M10.06 12.33H5.74v16h4.32v-16zm-2.16-7.11a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM28.25 28.33h-4.16v-7.77c0-1.85-.66-3.12-2.31-3.12-1.26 0-2.02.85-2.35 1.68-.12.28-.15.67-.15 1.06v8.15h-4.16s.05-13.24 0-14.62h4.16v2.07c.55-.85 1.54-2.07 3.75-2.07 2.73 0 5.22 1.78 5.22 5.61v9.01z"/></svg> LinkedIn
+          </a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section id="contact" class="contact-wrap" aria-labelledby="contact-heading">
+    <div class="contact-head"><h2 id="contact-heading">Get in Touch</h2></div>
+    <p class="contact-sub">Please feel free to contact us</p>
+
+    <div class="contact-grid">
+      <div>
+        <iframe
+          class="map-iframe"
+          title="IEAC – IIT Bombay (Pinned)"
+          src="https://www.google.com/maps?q=19.13148,72.91886&z=18&t=m&output=embed"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"></iframe>
+
+        <div class="map-actions">
+          <a class="map-link" href="https://www.google.com/maps?q=19.13148,72.91886" target="_blank" rel="noopener">Open in Google Maps</a>
+        </div>
+      </div>
+
+      <aside class="contact-card" aria-label="Contact details">
+        <div class="contact-item">
+          <span class="contact-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 2c-3.9 0-7 3.1-7 7 0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>
+          </span>
+          <div>
+            <strong>Address</strong>
+            Room No-601, Industrial Energy Assessment Cell (IEAC),<br>
+            Department of Energy Science and Engineering,<br>
+            IIT Bombay, Powai, Mumbai – 400076<br>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <span class="contact-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v1l10 6 10-6V6a2 2 0 0 0-2-2zm0 5.2-8 4.8-8-4.8V18a2 2 0 0 0 2 2h12a 2 2 0 0 0 2-2V9.2z"/></svg>
+          </span>
+          <div>
+            <strong>Email</strong>
+            <a href="mailto:ieac@iitb.ac.in">ieac@iitb.ac.in</a><br>
+            <a href="mailto:ieac.iitb@gmail.com">ieac.iitb@gmail.com</a>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <span class="contact-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1.1-.3 1.2.4 2.5.6 3.9.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.4 21 3 13.6 3 4c0-.6.4-1 1-1h2.5c.6 0 1 .4 1 1 0 1.4.2 2.7.6 3.9.1.4 0 .8-.3 1.1l-2.2 2.2z"/></svg>
+          </span>
+          <div>
+            <strong>Phone</strong>
+            <a href="tel:+912221593504">+91 22 2159 3504</a><br>
+            <a href="tel:+919447407201">+91 94474 07201</a>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <span class="contact-ico" aria-hidden="true" style="color:#0a66c2">
+            <svg viewBox="0 0 24 24"><path d="M4.98 3.5C4.98 4.88 3.86 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.5 8h4V23h-4V8zM8 8h3.8v2.05h.05c.53-1 1.82-2.05 3.75-2.05 4 0 4.74 2.63 4.74 6.05V23h-4v-6.64c0-1.58-.03-3.61-2.2-3.61-2.2 0-2.53 1.72-2.53 3.5V23h-4V8z"/></svg>
+          </span>
+          <div>
+            <strong>LinkedIn</strong>
+            <a href="https://www.linkedin.com/company/industrial-energy-assessment-cell-ieac/" target="_blank" rel="noopener">
+              Industrial Energy Assessment Cell – IEAC
+            </a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<!-- ===== TEAM MODAL ===== -->
+<div id="teamModalBackdrop" class="modal-backdrop" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="teamModalTitle">
+    <div class="modal-head">
+      <img id="teamModalPhoto" src="" alt="">
+      <div>
+        <div id="teamModalTitle" class="modal-title"></div>
+        <div id="teamModalSubtitle" class="modal-sub"></div>
+      </div>
+    </div>
+    <div id="teamModalBody" class="modal-body"></div>
+    <div class="modal-foot">
+      <a id="teamModalLink" class="modal-link" href="#" target="_blank" rel="noopener" style="display:none">View profile</a>
+      <button class="modal-close" id="teamModalClose">Close</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  /* ========= Full bios & research interests ========= */
+  const TEAM_BIOS = {
+    anish:{name:"Prof. Anish Modi", title:"Energy Science & Engineering Dept, Faculty",
+      photo:"image/prof/Prof.%20Anish%20Modi.jpeg", url:"https://www.ese.iitb.ac.in/faculty/anish-modi",
+      html:`<p><strong>Research Interests</strong></p>
+            <ul>
+              <li>Solar thermal energy</li>
+              <li>Thermal energy storage</li>
+              <li>Power & polygeneration plants</li>
+              <li>Refrigeration & heat pumps</li>
+              <li>Energy sustainability</li>
+            </ul>`},
+    mani:{name:"Prof. Mani Bhushan", title:"Chemical Engineering Dept, Faculty",
+      photo:"image/prof/Prof.%20Mani%20Bhushan.jpeg", url:"https://www.che.iitb.ac.in/faculty-page/mani-bhushan",
+      html:`<p><strong>Research Interests</strong></p>
+            <ul>
+              <li>Sensor network design & retrofit</li>
+              <li>Nonlinear, constrained state estimation</li>
+              <li>Aerosol impact on climate (causality analysis)</li>
+              <li>Self-powered neutron detectors (SPNDs) monitoring</li>
+              <li>Modeling, simulation & control of solar thermal power plants</li>
+            </ul>`},
+    sanjay:{name:"Prof. Sanjay M Mahajani", title:"Chemical Engineering Dept, Faculty",
+      photo:"image/prof/Prof.%20Sanjay%20Mahajani.jpeg", url:"https://www.che.iitb.ac.in/faculty-page/sanjay-m-mahajani",
+      html:`<p><strong>Research Interests</strong></p>
+            <ul>
+              <li>Catalysis</li><li>Multiphase reaction engineering</li>
+              <li>Coal gasification</li><li>Renewable resources</li>
+              <li>CFD and separations</li>
+            </ul>`},
+    vivek:{name:"Prof. Vivek Agarwal", title:"Electrical Engineering Dept, Faculty",
+      photo:"image/prof/Prof.%20Vivek%20Agarwal.jpeg", url:"https://www.ee.iitb.ac.in/web/people/vivek-agarwal/",
+      html:`<p><strong>Research Interests</strong></p>
+            <ul>
+              <li>Power converter topologies (wireless transfer; ZVS/ZCS)</li>
+              <li>Power quality</li>
+              <li>Renewable systems & microgrids; MPPT</li>
+              <li>Electric vehicles</li>
+              <li>Energy storage (supercapacitors, batteries)</li>
+            </ul>`},
+    upendra:{name:"Prof. Upendra Bhandarkar", title:"Mechanical Engineering Dept, Faculty",
+      photo:"image/prof/Prof.%20Upendra%20Bhandarkar.jpeg", url:"https://www.me.iitb.ac.in/faculty/prof-u-v-bhandarkar",
+      html:`<p><strong>Research Interests</strong></p>
+            <ul>
+              <li>Rarefied gas flows; DSMC</li>
+              <li>Molecular modeling & simulations</li>
+              <li>Particulate characterization & emission control</li>
+              <li>Heat transfer in nanofluids</li>
+              <li>Appropriate technology for rural areas</li>
+            </ul>`},
+    sreekanth:{name:"Mr. Sreekanth P K", title:"BEE Certified Energy Auditor & Energy Manager (Reg. No: 18705)",
+      photo:"image/team/sreekanth_pk.jpeg", url:"https://www.linkedin.com/in/sreekanth-p-k-42262539",
+      html:`<ul>
+        <li>Certified Energy Auditor and Energy Manager (BEE Reg. No: 18705) with multi-sector expertise.</li>
+        <li><b>Manufacturing:</b> Iron & Steel, Chemical, Engineering, Textiles, Paper & Printing, FMCG, Plastics, Food Processing, Recycling.</li>
+        <li><b>Buildings:</b> Offices, Hotels & IT Parks.</li>
+        <li>Completed <b>150+ Detailed Energy Audits</b> and <b>50+ Safety Audits</b>, including assignments outside India.</li>
+        <li>Expertise in DSM, Energy Efficiency, PAT Cycle and Energy-Efficient Buildings.</li>
+        <li><b>GHG Lead Verifier/Validator.</b></li>
+        <li>SEEM <b>National Star Performance Award (2022)</b> – Energy Auditor category; SEEM empanelled Energy Auditor.</li>
+        <li><b>14+ years</b> experience in Energy Efficiency & Conservation.</li>
+        <li>Post-graduate in Power Systems; graduate in Electrical & Electronics Engineering.</li>
+      </ul>`},
+    bhakti:{name:"Ms. Bhakti Waghela", title:"Energy Assessment Engineer (Electrical)",
+      photo:"image/team/bhakti_waghela.jpeg", url:"https://www.linkedin.com/in/bhakti-waghela-",
+      html:`<ul>
+        <li>Energy Assessment Engineer (Electrical) with <b>3+ years</b> experience in energy auditing.</li>
+        <li>Graduate in Electrical Engineering.</li>
+      </ul>`},
+    prathamesh:{name:"Mr. Prathamesh Nitin Patkar", title:"Energy Assessment Engineer (Mechanical)",
+      photo:"image/team/Prathamesh%20Nitin%20Patkar.jpg", url:"https://www.linkedin.com/in/prathamesh-patkar-14a751195?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app",
+      html:`<ul>
+        <li>Energy Assessment Engineer (Mechanical) with <b>6+ years</b> experience in industrial Utilities.</li>
+        <li>Post Graduate in Steam Engineering.</li>
+      </ul>`},
+    nidhin:{name:"Mr. Nidhin Narayanan", title:"Energy Assessment Engineer (Mechanical)",
+      photo:"image/team/Nidhin%20Narayanan.jpeg", url:"https://www.linkedin.com/in/nidhinpnarayanan",
+      html:`<ul>
+        <li>Energy Assessment Engineer (Mechanical) with <b>2+ years</b> experience in energy-related fields.</li>
+        <li>Post-graduate in Energy Engineering with Mechanical background.</li>
+      </ul>`},
+    arun:{name:"Mr. Arun Remesh", title:"Energy Assessment Engineer (Electrical)",
+      photo:"image/team/arun_remesh.jpeg", url:"https://www.linkedin.com/in/arun-remesh-2bb843277",
+      html:`<ul>
+        <li>Energy Assessment Engineer (Electrical) with <b>2+ years</b> experience in energy auditing.</li>
+        <li>Graduate in Electrical Engineering.</li>
+      </ul>`}
+  };
+
+  /* ========= Modal wiring ========= */
+  const backdrop = document.getElementById('teamModalBackdrop');
+  const titleEl = document.getElementById('teamModalTitle');
+  const subEl   = document.getElementById('teamModalSubtitle');
+  const bodyEl  = document.getElementById('teamModalBody');
+  const photoEl = document.getElementById('teamModalPhoto');
+  const linkEl  = document.getElementById('teamModalLink');
+  const closeBtn= document.getElementById('teamModalClose');
+
+  function openModal(key){
+    const p = TEAM_BIOS[key]; if(!p) return;
+    titleEl.textContent = p.name;
+    subEl.textContent   = p.title || "";
+    bodyEl.innerHTML    = p.html || "";
+    photoEl.src = p.photo; photoEl.alt = p.name;
+    if(p.url){ linkEl.href = p.url; linkEl.style.display = "inline-block"; }
+    else { linkEl.style.display = "none"; }
+    backdrop.classList.add('show');
+    backdrop.setAttribute('aria-hidden','false');
+    document.body.style.overflow='hidden';
+  }
+  function closeModal(){
+    backdrop.classList.remove('show');
+    backdrop.setAttribute('aria-hidden','true');
+    document.body.style.overflow='';
+  }
+
+  // Event delegation for all buttons
+  document.addEventListener('click', e=>{
+    const b = e.target.closest('.btn-more');
+    if(b){ e.preventDefault(); openModal(b.dataset.person); }
+    if(e.target === backdrop) closeModal();
+  });
+  closeBtn.addEventListener('click', closeModal);
+  document.addEventListener('keydown', e=>{ if(e.key === 'Escape') closeModal(); });
+</script>
+
+</body>
+</html>

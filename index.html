@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>IEAC – IIT Bombay</title>
+<style>
+  :root{
+    --ink:#0b3d73; --accent:#1e8d3a; --line:#e9edf3; --brand:#eef6ff;
+    --ring:#d97706; --btn:#2563eb; --maxw:1100px; --pad:clamp(10px,2.2vw,18px);
+    --soft:#f7fafc; --tile:#ffffff; --tileBorder:#e8eef6; --shadowSmall:0 6px 14px rgba(0,0,0,.06);
+  }
+
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{font:400 16px/1.65 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#1f2937;background:#fff}
+  a{color:inherit; text-decoration:none}
+  img{max-width:100%; height:auto; display:block}
+
+  /* ===== NAV (exactly like About) ===== */
+  .nav{border-bottom:1px solid var(--line); background:#fff; position:sticky; top:0; z-index:30}
+  .nav .row{max-width:1000px; margin:0 auto; padding:10px var(--pad); display:flex; align-items:center; gap:14px}
+  .nav .brand img{height:52px}
+  .links{margin-left:auto; display:flex; gap:20px; font-weight:800; color:#334155}
+  .links a:hover,.links a.active{color:var(--ink)}
+  @media (max-width:680px){ .links{display:none} }
+
+  /* ===== TITLE BAND ===== */
+  .infobar{background:var(--brand);}
+  .infobar .row{
+    max-width:var(--maxw); margin:0 auto; padding:12px var(--pad);
+    display:grid; grid-template-columns:minmax(120px,1fr) auto minmax(120px,1fr);
+    align-items:center; gap:18px;
+  }
+  .logo-badge{
+    background:#fff; border-radius:14px; padding:10px 12px;
+    box-shadow:0 8px 18px rgba(0,0,0,.08);
+    display:flex; justify-content:center;
+  }
+  .logo{height:72px}
+  .title{text-align:center; line-height:1.2}
+  .title .main{font-weight:900; color:var(--ink); font-size:clamp(26px,3.2vw,36px); white-space:nowrap;}
+  .title .sub{margin-top:6px; color:var(--accent); font-weight:800; font-size:clamp(16px,2.3vw,22px)}
+  @media (max-width:760px){
+    .infobar .row{grid-template-columns:1fr; text-align:center}
+    .logo-badge{justify-self:center}
+    .title .main{white-space:normal}
+  }
+
+  /* ===== HERO ===== */
+  .hero{position:relative; overflow:hidden; height:clamp(420px, 66vh, 760px)}
+  .hero img.bg{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 48%}
+  .hero::after{content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(0,0,0,.45), rgba(0,0,0,.25))}
+  .hero .inner{position:relative; z-index:1; max-width:var(--maxw); margin:0 auto; padding:28px var(--pad); height:100%; display:flex; align-items:flex-end}
+  .copy{color:#fff; text-shadow:0 2px 14px rgba(0,0,0,.35); max-width:820px; margin-bottom:8vh}
+  .copy h1{margin:0 0 .75rem; font-weight:900; text-transform:uppercase; letter-spacing:.5px; font-size:clamp(28px,4.2vw,48px)}
+  .copy .tag{font-weight:800; opacity:.98; margin-bottom:16px; font-size:clamp(14px,2.1vw,18px)}
+  .actions{display:flex; gap:14px; flex-wrap:wrap}
+  .btn{display:inline-flex; align-items:center; justify-content:center; padding:12px 18px; border-radius:12px; font-weight:800}
+  .btn.primary{background:var(--btn); color:#fff}
+
+  /* Kotak logo below button — clickable */
+  .sponsor{margin-top:14px}
+  .sponsor a.badge{display:inline-block}
+  .sponsor a.badge img{height:32px; display:block; clip-path: inset(0px 0px 6px 16px)}
+
+  /* ===== MISSION ===== */
+  .mission{background:#f6f7fb; padding:40px 16px}
+  .mission__wrap{max-width:var(--maxw); margin:0 auto; text-align:center}
+  .mission__title{margin:0 0 8px; font:900 clamp(18px,2.2vw,22px)/1 system-ui; color:var(--ink); letter-spacing:.3px}
+  .mission__text{margin:0; font:700 clamp(20px,2.6vw,28px)/1.35 system-ui; color:#d97706}
+
+  /* ===== IEAC BLOCK ===== */
+  .ieac{background:#fff}
+  .ieac .wrap{max-width:var(--maxw); margin:0 auto; padding:32px var(--pad) 22px}
+  .ieac h3{margin:0 0 12px; color:#0b3d73; font:900 clamp(20px,2.6vw,26px)/1.2 system-ui}
+  .ieac ul{margin:0; padding-left:1.1rem}
+  .ieac li{margin:.5rem 0; color:#223042}
+
+  /* ===== BENEFITS ===== */
+  .benefits{background:#fff}
+  .benefits .wrap{max-width:var(--maxw); margin:0 auto; padding:8px var(--pad) 22px}
+  .benefits .k{margin:0; color:#0b3d73; font:900 clamp(18px,2.4vw,24px)/1.2 system-ui}
+  .benefits ul{margin:0; padding-left:1.1rem}
+  .benefits li{margin:.5rem 0; color:#223042}
+
+  /* ===== OUR NUMBERS (paired, equal heights, compact spacing) ===== */
+  .numbers{background:#f6f7fb}
+  .numbers .wrap{max-width:var(--maxw); margin:0 auto; padding:28px var(--pad) 36px}
+  .numbers h3{margin:0 0 14px; color:var(--ink); font:900 clamp(18px,2.2vw,22px)/1 system-ui; letter-spacing:.4px; text-transform:uppercase}
+
+  /* Grid: left impact column + 4 paired columns */
+  .cards{
+    display:grid; gap:14px;
+    grid-template-columns:minmax(240px,1.02fr) repeat(4, minmax(170px,1fr));
+    align-items:stretch;
+  }
+  .pair{display:grid; gap:14px; grid-template-rows:1fr 1fr}  /* both tiles same height */
+
+  .impact{
+    background:#fff; border:1px solid #eef2f7; border-radius:16px;
+    padding:14px 12px; box-shadow:0 10px 22px rgba(2,8,20,.06);
+    grid-row:1 / span 2; display:flex; flex-direction:column
+  }
+  .impact h4{margin:0 0 6px; font:900 24px/1.2 system-ui; color:#ef7a00}
+  .impact p{margin:0 0 10px; font-weight:700}
+  .impact ul{margin:0; padding-left:1.1rem; color:#334155; font-weight:600}
+  .impact li{margin:.45rem 0}
+
+  .card{
+    background:#fff; border:1px solid #eef2f7; border-radius:16px; text-align:center;
+    padding:18px 14px; box-shadow:0 10px 22px rgba(2,8,20,.06);
+    transition:transform .25s, box-shadow .25s
+  }
+  .card:hover{transform:translateY(-5px); box-shadow:0 14px 28px rgba(2,8,20,.10)}
+  .icon{width:46px; height:46px; margin:0 auto 10px; color:#d97706; display:block; font-size:0}
+  .icon svg{width:46px; height:46px; fill:currentColor}
+  .icon.rupee{width:auto; height:auto; font-size:46px; line-height:1; font-weight:900; color:#d97706; margin:0 auto 10px}
+  .value{font-weight:900; color:var(--ink); font-size:clamp(19px,2.4vw,24px)}
+  .label{margin-top:6px; color:#475569; font-weight:700; font-size:13.5px}
+
+  @media (max-width:1200px){
+    .cards{grid-template-columns:repeat(3, minmax(220px,1fr))}
+    .impact{grid-row:auto; grid-column:1 / -1}
+  }
+  @media (max-width:900px){
+    .cards{grid-template-columns:repeat(2, minmax(220px,1fr))}
+  }
+  @media (max-width:720px){
+    .cards{grid-template-columns:1fr}
+    .pair{grid-template-rows:auto auto}
+  }
+
+  /* ======= FIX 2: Equalize Our Numbers pair tiles & tidy labels ======= */
+  .pair { align-items: stretch; }                         /* stretch both tiles */
+  .pair > .card { height: 100%; display:flex; flex-direction:column; }
+  .card .icon { flex: 0 0 auto; }
+  .card .value { flex: 0 0 auto; margin-top: 2px; font-weight: 900; }
+  .card .label {
+    flex: 0 0 auto;
+    margin-top: 8px;
+    min-height: 2.6em;                                   /* equal label height */
+    display:flex; align-items:center; justify-content:center;
+    text-align:center;
+  }
+  /* Optional (uncomment if you want a stricter minimum): */
+  /* .pair > .card { min-height: 150px; } */
+
+  /* ===== SECTORS ===== */
+  .kx-wrap{padding:18px 12px 22px; background:var(--soft)}
+  .kx-head{max-width:var(--maxw); margin:0 auto 6px; text-align:left}
+  .kx-head h2{margin:0 0 2px; font:900 22px/1.2 system-ui; color:#0b3d73}
+  .kx-head p{margin:0; color:#70839b; font-size:13px; font-weight:700}
+
+  .kx-grid{
+    max-width:var(--maxw); margin:8px auto 0;
+    display:grid; gap:10px;
+    grid-template-columns:repeat(5, minmax(140px,1fr));
+  }
+  @media (max-width:1000px){ .kx-grid{grid-template-columns:repeat(4, minmax(140px,1fr));} }
+  @media (max-width:780px){ .kx-grid{grid-template-columns:repeat(3, minmax(140px,1fr));} }
+  @media (max-width:560px){ .kx-grid{grid-template-columns:repeat(2, minmax(130px,1fr));} }
+  @media (max-width:380px){ .kx-grid{grid-template-columns:1fr;} }
+
+  .kx-item{
+    background:var(--tile);
+    border:1px solid var(--tileBorder);
+    border-radius:12px;
+    padding:10px 8px;
+    box-shadow:var(--shadowSmall);
+    display:grid; justify-items:center; text-align:center;
+    transition:background-color .25s ease, transform .2s ease, border-color .25s ease;
+    min-height:100px;
+  }
+  .kx-item:hover, .kx-item:focus-within{
+    background:var(--hover, #f0f6ff);
+    border-color:#d7e6ff;
+    transform:translateY(-2px);
+  }
+  .kx-emoji{font-size:26px; line-height:1; margin-bottom:6px}
+  .kx-label{font-weight:900; color:#0b3d73; font-size:12.5px; line-height:1.2; min-height:30px; display:flex; align-items:center; justify-content:center; text-wrap:balance}
+  .kx-count{margin-top:4px; font-size:11.5px; font-weight:800; color:#475569}
+
+  /* ===== CONTACT ===== */
+  .contact-wrap{margin:22px auto 36px; max-width:var(--maxw); padding:18px 16px; background:#fff; border-radius:14px; box-shadow:0 8px 22px rgba(2,8,20,.06); border:1px solid #eef2f7}
+  .contact-head{display:flex; align-items:center; gap:10px; margin-bottom:6px}
+  .contact-head h2{margin:0; color:#d97706; font-weight:900; font-size:clamp(18px,2.2vw,22px)}
+  .contact-sub{margin:0 0 10px; color:#374151; font-weight:600}
+  .contact-grid{display:grid; grid-template-columns:1.25fr .75fr; gap:16px; align-items:start}
+  .map-iframe{width:100%; height:360px; border:0; border-radius:12px; box-shadow:0 6px 14px rgba(0,0,0,.08)}
+  .map-actions{display:flex; gap:12px; margin-top:8px; flex-wrap:wrap}
+  .map-actions a{color:#2563eb; font-weight:700; text-decoration:none}
+  .map-actions a:hover{text-decoration:underline}
+  .contact-card{background:#fff; border:1px solid #eef2f7; border-radius:12px; padding:14px}
+  .contact-item{display:grid; grid-template-columns:26px 1fr; gap:10px; align-items:flex-start; padding:9px 0; border-bottom:1px dashed #e8edf5}
+  .contact-item:last-child{border-bottom:0}
+  .contact-ico{width:26px; height:26px; color:#0b3d73}
+  .contact-ico svg{width:26px; height:26px; fill:currentColor}
+  .contact-item strong{display:block; color:#0b3d73; margin-bottom:2px}
+  .contact-item a{color:#2563eb; font-weight:600; word-break:break-word}
+  @media (min-width:901px){ .contact-grid{ grid-template-columns: 1fr 420px; } .map-iframe{ height: 320px; } }
+  @media (max-width:900px){ .map-iframe{ height: 300px; } }
+  @media (max-width:720px){ .contact-grid{ grid-template-columns:1fr; } }
+
+  /* ===== APPLY MODAL ===== */
+  .modal-backdrop{position:fixed; inset:0; background:rgba(0,0,0,.45); display:none; align-items:flex-start; justify-content:center; padding:16px; overflow:auto; z-index:60}
+  .modal{width:min(820px,100%); background:#fff; border-radius:14px; border:1px solid #e6e6e6; box-shadow:0 10px 40px rgba(0,0,0,.25); margin:24px auto; max-height:90vh; display:flex; flex-direction:column}
+  .modal header{padding:16px 18px; border-bottom:1px solid #eee; display:flex; justify-content:space-between; align-items:center; position:sticky; top:0; background:#fff}
+  .modal h2{margin:0; font-size:20px; font-weight:900; color:#0b3d73}
+  .close{border:0;background:#f5f5f5;border-radius:10px;padding:8px 10px;font-weight:900;cursor:pointer}
+  .modal .body{padding:18px; overflow:auto}
+  form{display:grid; gap:14px}
+  label{font-weight:700; font-size:14px}
+  input[type="text"], input[type="tel"], input[type="email"], select, textarea{width:100%; padding:12px; border:1px solid #e5e7eb; border-radius:10px; font-size:14px; background:#fff}
+  textarea{min-height:120px; resize:vertical}
+  .row{display:grid; grid-template-columns:1fr 1fr; gap:14px}
+  .radios{display:flex; gap:18px; margin-top:6px}
+  .actions-form{display:flex; gap:10px; justify-content:flex-end; margin-top:8px}
+  .btn.ghost{background:#f2f5ff; color:#0b3d73}
+  .ok,.err{display:none; margin-top:10px; padding:10px 12px; border-radius:10px; font-weight:700}
+  .ok{background:#ecfff1; color:#0a7a2a; border:1px solid #bfe9ca}
+  .err{background:#fff2f2; color:#8a0c0c; border:1px solid #f0c2c2}
+  @media (max-width:760px){ .row{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+
+<!-- ===== NAV ===== -->
+<nav class="nav" aria-label="Primary">
+  <div class="row">
+    <div class="brand">
+      <img class="ieac" src="image/Ieac.jpeg" alt="IEAC">
+    </div>
+    <div class="links">
+      <a class="active" href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="services.html">Services</a>
+      <a href="events.html">Events</a>
+      <a href="ourreach.html">Our Reach</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ===== TITLE BAND ===== -->
+<section class="infobar" role="banner" aria-label="Site title">
+  <div class="row">
+    <div class="logo-badge"><img class="logo" src="image/Ieac.jpeg" alt="IEAC badge"></div>
+    <div class="title">
+      <div class="main">Industrial Energy Assessment Cell (IEAC)</div>
+      <div class="sub">Indian Institute of Technology Bombay</div>
+    </div>
+    <div class="logo-badge"><img class="logo" src="image/iitb.jpg" alt="IIT Bombay badge"></div>
+  </div>
+</section>
+
+<!-- ===== HERO ===== -->
+<header class="hero">
+  <img class="bg" src="image/main page.png" alt="Industrial facility panorama">
+  <div class="inner">
+    <div class="copy">
+      <h1>WELCOME TO IEAC</h1>
+      <div class="tag">Industrial Energy Assessment Cell, IIT Bombay</div>
+      <div class="actions">
+        <a class="btn primary" href="#" id="openForm">Apply for Assessment</a>
+      </div>
+      <div class="sponsor">
+        <!-- ===== FIX 1: Redirect Kotak to KISEM on About ===== -->
+        <a class="badge" href="about.html#kisem" aria-label="Kotak CSR – see KISEM details on About page">
+          <img src="image/kotak.jpg" alt="A CSR initiative by Kotak Mahindra Bank">
+        </a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ===== MISSION ===== -->
+<section class="mission" id="mission" aria-labelledby="mission-heading">
+  <div class="mission__wrap">
+    <h2 class="mission__title" id="mission-heading">OUR MISSION</h2>
+    <p class="mission__text">To improve energy efficiency, conserve energy and increase profitability for a sustainable India.</p>
+  </div>
+</section>
+
+<!-- ===== IEAC BLOCK ===== -->
+<section class="ieac" aria-labelledby="ieac-heading">
+  <div class="wrap">
+    <h3 id="ieac-heading">Industrial Energy Assessment Cell</h3>
+    <ul>
+      <li>IIT Bombay has established an industrial energy assessment cell (IEAC). The goal of this cell is to assist companies or firms in improving their energy efficiency, resulting in lower energy costs and higher profitability. To that aim, the cell will do walk-throughs and/or comprehensive energy analyses at mutual convenience.</li>
+      <li>Energy assessment activities started at IIT Madras about four years ago. In particular, the Industrial Energy Assessment Cell (IEAC) from IIT Madras has been carrying out Energy Assessment in the industries for the last four years.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===== BENEFITS ===== -->
+<section class="benefits" aria-labelledby="benefits-head">
+  <div class="wrap">
+    <h3 class="k" id="benefits-head">Key Benefits of IEAC</h3>
+    <ul>
+      <li>Academic institutions act as R&D hubs for energy-efficient technologies and help deploy innovations in industry.</li>
+      <li>Bridging industry–academia via student involvement in real assessments—building future-ready energy leaders.</li>
+      <li>Beneficiary industries gain from research outcomes and practical, cutting-edge implementations.</li>
+      <li>Drives a sustainable and energy-conscious industrial ecosystem in India.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===== OUR NUMBERS (paired order, compact) ===== -->
+<section class="numbers" id="numbers" aria-labelledby="numbers-heading">
+  <div class="wrap">
+    <h3 id="numbers-heading">OUR NUMBERS</h3>
+
+    <div class="cards">
+      <!-- LEFT IMPACT CARD -->
+      <article class="impact" aria-label="Driving measurable impact">
+        <h4>Driving Measurable Impact</h4>
+        <p>Backed by IIT Bombay, IEAC partners with industry to identify and implement energy-efficiency opportunities that improve profitability and reduce emissions.</p>
+        <ul>
+          <li>Actionable savings with clear ROI</li>
+          <li>Carbon mitigation aligned to national goals</li>
+        </ul>
+      </article>
+
+      <!-- COL 1: Audits ↑ Sectors -->
+      <div class="pair">
+        <div class="card">
+          <span class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M9 2h6a2 2 0 0 1 2 2h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2-2zm0 2v2h6V4H9zM7 10h10v2H7v-2zm0 4h10v2H7v-2z"/></svg>
+          </span>
+          <div class="value"><span class="count" data-target="61">0</span></div>
+          <div class="label">Total No of Audits Completed</div>
+        </div>
+
+        <div class="card">
+          <span class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M3 22h18v-2H3v2zM5 18h2v-2H5v2zm0-4h2v-2H5v2zm0-4h2V8H5v2zm4 8h2v-2H9v2zm0-4h2v-2H9v2zm0-4h2V8H9v2zm4 8h2v-2h-2v2zm0-4h2v-2h-2v2zm0-4h2V8h-2v2zm4 8h2V4h-2v12zM7 4h6v2H7V4z"/></svg>
+          </span>
+          <div class="value"><span class="count" data-target="15">0</span></div>
+          <div class="label">Total No of Sectors Covered</div>
+        </div>
+      </div>
+
+      <!-- COL 2: Carbon Potential ↑ Carbon Achieved -->
+      <div class="pair">
+        <div class="card">
+          <span class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 22v-6c3.9 0 7-3.1 7-7V3h-6c-3.9 0-7 3.1-7 7h6v12zM7 10a5 5 0 0 1 5-5h4v4a5 5 0 0 1-5 5H7z"/></svg>
+          </span>
+          <div class="value"><span class="count" data-target="211804" data-suffix=" Tons CO₂">0</span></div>
+          <div class="label">Carbon Mitigation Potential Suggested</div>
+        </div>
+
+        <div class="card">
+          <span class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 22v-6c3.9 0 7-3.1 7-7V3h-6c-3.9 0-7 3.1-7 7h6v12zM7 10a5 5 0 0 1 5-5h4v4a5 5 0 0 1-5 5H7zM20 4l1 2 2 1-2 1-1 2-1-2-2-1 2-1 1-2z"/></svg>
+          </span>
+          <div class="value"><span class="count" data-target="25118" data-suffix=" Tons CO₂">0</span></div>
+          <div class="label">Carbon Mitigation Achieved</div>
+        </div>
+      </div>
+
+      <!-- COL 3: Energy Identified ↑ Energy Implemented -->
+      <div class="pair">
+        <div class="card">
+          <span class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M13 2L3 14h7l-1 8 11-12h-7l1-8z"/></svg>
+          </span>
+          <div class="value"><span class="count" data-target="16735" data-suffix=" TOE">0</span></div>
+          <div class="label">Total Energy Savings Identified</div>
+        </div>
+
+        <div class="card">
+          <span class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M13 2L3 14h7l-1 8 7-8h-5l1-14zM20 4l1 2 2 1-2 1-1 2-1-2-2-1 2-1 1-2z"/></svg>
+          </span>
+          <div class="value"><span class="count" data-target="3396" data-suffix=" TOE">0</span></div>
+          <div class="label">Implemented Energy Savings</div>
+        </div>
+      </div>
+
+      <!-- COL 4: Money Benefitted ↑ Money Suggested -->
+      <div class="pair">
+        <div class="card">
+          <span class="icon rupee" aria-hidden="true">₹</span>
+          <div class="value"><span class="count" data-target="27.61" data-decimals="2" data-prefix="₹ " data-suffix=" Cr">0</span></div>
+          <div class="label">Monetary Savings Benefitted</div>
+        </div>
+
+        <div class="card">
+          <span class="icon rupee" aria-hidden="true">₹</span>
+          <div class="value"><span class="count" data-target="145.87" data-decimals="2" data-prefix="₹ " data-suffix=" Cr">0</span></div>
+          <div class="label">Total Monetary Savings Suggested</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SECTORS ===== -->
+<section class="kx-wrap" id="sectors" aria-labelledby="sectors-head">
+  <div class="kx-head">
+    <h2 id="sectors-head">Sectors We Cover</h2>
+    <p>Our expertise spans across 15 diverse sectors — audits completed in each</p>
+  </div>
+
+  <div class="kx-grid">
+    <div class="kx-item" tabindex="0" style="--hover:#eef6ff">
+      <div class="kx-emoji" title="Automobile Parts">🚗</div>
+      <div class="kx-label">Automobile Parts</div>
+      <div class="kx-count">3 audits completed</div>
+    </div>
+
+    <div class="kx-item" tabindex="0" style="--hover:#fff3e6">
+      <div class="kx-emoji" title="Iron & Steel – Foundry">🔥</div>
+      <div class="kx-label">Iron &amp; Steel – Foundry</div>
+      <div class="kx-count">7 audits completed</div>
+    </div>
+
+    <div class="kx-item" tabindex="0" style="--hover:#eaf9ff">
+      <div class="kx-emoji" title="Textile">🧵</div>
+      <div class="kx-label">Textile</div>
+      <div class="kx-count">6 audits completed</div>
+    </div>
+
+    <div class="kx-item" tabindex="0" style="--hover:#f3f7ff">
+      <div class="kx-emoji" title="Chemical">🧪</div>
+      <div class="kx-label">Chemical</div>
+      <div class="kx-count">3 audits completed</div>
+    </div>
+
+    <div class="kx-item" tabindex="0" style="--hover:#f7f3ff">
+      <div class="kx-emoji" title="Iron & Steel – Re-Rolling">🔁</div>
+      <div class="kx-label">Iron &amp; Steel – Re-Rolling</div>
+      <div class="kx-count">7 audits completed</div>
+    </div>
+
+    <div class="kx-item" tabindex="0" style="--hover:#eefbf2">
+      <div class="kx-emoji" title="Engineering">⚙️</div>
+      <div class="kx-label">Engineering</div>
+      <div class="kx-count">9 audits completed</div>
+    </div>
+
+    <div class="kx-item" tabindex="0" style="--hover:#fff1f2">
+      <div class="kx-emoji" title="Iron & Steel – Forging">🔨</div>
+      <div class="kx-label">Iron &amp; Steel – Forging</div>
+      <div class="kx-count">1 audit completed</div>
+    </div>
+
+    <div class="kx-item" tabindex="0" style="--hover:#f0fff8">
+      <div class="kx-emoji" title="FMCG">🛒</div>
+      <div class="kx-label">FMCG</div>
+      <div class="kx-count">2 audits completed</div>
+    </div>
+
+    <div class="kx-item" tabindex="0" style="--hover:#fff8ec">
+      <div class="kx-emoji" title="Pulp & Paper – Packaging">📦</div>
+      <div class="kx-label">Pulp &amp; Paper – Packaging</div>
+      <div class="kx-count">1 audit completed</div>
+    </div>
+
+    <div class="kx-item" tabindex="0" style="--hover:#f8f5ff">
+      <div class="kx-emoji" title="Aluminium">⚪</div>
+      <div class="kx-label">Aluminium</div>
+      <div class="kx-count">1 audit completed</div>
+    </div>
+
+    <div class="kx-item" tabindex="0" style="--hover:#f0fbff">
+      <div class="kx-emoji" title="Plastic Recycling">♻️</div>
+      <div class="kx-label">Plastic Recycling</div>
+      <div class="kx-count">8 audits completed</div>
+    </div>
+
+    <div class="kx-item" tabindex="0" style="--hover:#fff4ef">
+      <div class="kx-emoji" title="Food Processing">🍽️</div>
+      <div class="kx-label">Food Processing</div>
+      <div class="kx-count">4 audits completed</div>
+    </div>
+
+    <div class="kx-item" tabindex="0" style="--hover:#ecfbff">
+      <div class="kx-emoji" title="Pharmaceutical">💊</div>
+      <div class="kx-label">Pharmaceutical</div>
+      <div class="kx-count">2 audits completed</div>
+    </div>
+
+    <div class="kx-item" tabindex="0" style="--hover:#eefdff">
+      <div class="kx-emoji" title="Iron & Steel – Integrated Steel Plant">🏭</div>
+      <div class="kx-label">Iron &amp; Steel – Integrated Steel Plant</div>
+      <div class="kx-count">9 audits completed</div>
+    </div>
+
+    <div class="kx-item" tabindex="0" style="--hover:#f2fff0">
+      <div class="kx-emoji" title="Building">🏗️</div>
+      <div class="kx-label">Building</div>
+      <div class="kx-count">4 audits completed</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section id="contact" class="contact-wrap" aria-labelledby="contact-heading">
+  <div class="contact-head"><h2 id="contact-heading">Get in Touch</h2></div>
+  <p class="contact-sub">Please feel free to contact us</p>
+
+  <div class="contact-grid">
+    <div>
+      <iframe
+        class="map-iframe"
+        title="IEAC – IIT Bombay (Pinned)"
+        src="https://www.google.com/maps?q=19.13148,72.91886&z=18&t=m&output=embed"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"></iframe>
+
+      <div class="map-actions">
+        <a href="https://www.google.com/maps?q=19.13148,72.91886" target="_blank" rel="noopener">Open in Google Maps</a>
+      </div>
+    </div>
+
+    <aside class="contact-card" aria-label="Contact details">
+      <div class="contact-item">
+        <span class="contact-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 2c-3.9 0-7 3.1-7 7 0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>
+        </span>
+        <div>
+          <strong>Address</strong>
+          Room No-601, Industrial Energy Assessment Cell (IEAC),<br>
+          Department of Energy Science and Engineering,<br>
+          IIT Bombay, Powai, Mumbai – 400076<br>
+        </div>
+      </div>
+
+      <div class="contact-item">
+        <span class="contact-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v1l10 6 10-6V6a2 2 0 0 0 2-2zm0 5.2-8 4.8-8-4.8V18a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9.2z"/></svg>
+        </span>
+        <div>
+          <strong>Email</strong>
+          <a href="mailto:ieac@iitb.ac.in">ieac@iitb.ac.in</a><br>
+          <a href="mailto:ieac.iitb@gmail.com">ieac.iitb@gmail.com</a>
+        </div>
+      </div>
+
+      <div class="contact-item">
+        <span class="contact-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1.1-.3 1.2.4 2.5.6 3.9.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.4 21 3 13.6 3 4c0-.6.4-1 1-1h2.5c.6 0 1 .4 1 1 0 1.4.2 2.7.6 3.9.1.4 0 .8-.3 1.1l-2.2 2.2z"/></svg>
+        </span>
+        <div>
+          <strong>Phone</strong>
+          <a href="tel:+912221593504">+91 22 2159 3504</a><br>
+          <a href="tel:+919447407201">+91 94474 07201</a>
+        </div>
+      </div>
+
+      <div class="contact-item">
+        <span class="contact-ico" aria-hidden="true" style="color:#0a66c2">
+          <svg viewBox="0 0 24 24"><path d="M4.98 3.5C4.98 4.88 3.86 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.5 8h4V23h-4V8zM8 8h3.8v2.05h.05c.53-1 1.82-2.05 3.75-2.05 4 0 4.74 2.63 4.74 6.05V23h-4v-6.64c0-1.58-.03-3.61-2.2-3.61-2.2 0-2.53 1.72-2.53 3.5V23h-4V8z"/></svg>
+        </span>
+        <div>
+          <strong>LinkedIn</strong>
+          <a href="https://www.linkedin.com/company/industrial-energy-assessment-cell-ieac/" target="_blank" rel="noopener">
+            Industrial Energy Assessment Cell – IEAC
+          </a>
+        </div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- ===== APPLY MODAL ===== -->
+<div class="modal-backdrop" id="modal">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="applyTitle">
+    <header>
+      <h2 id="applyTitle">Apply for Assessment – Questionnaire</h2>
+      <button class="close" id="closeForm" aria-label="Close">✕</button>
+    </header>
+
+    <div class="body">
+      <form id="assessmentForm" autocomplete="on">
+        <div>
+          <label for="companyName">1. COMPANY NAME *</label>
+          <input id="companyName" name="COMPANY NAME" type="text" required />
+        </div>
+
+        <div class="row">
+          <div>
+            <label for="personName">2. NAME OF THE PERSON *</label>
+            <input id="personName" name="NAME OF THE PERSON" type="text" required />
+          </div>
+          <div>
+            <label for="contactNumber">4. CONTACT NUMBER *</label>
+            <input id="contactNumber" name="CONTACT NUMBER" type="tel" required pattern="[0-9+\-\s]{7,}" />
+          </div>
+        </div>
+
+        <div class="row">
+          <div>
+            <label for="email">5. EMAIL ID *</label>
+            <input id="email" name="EMAIL ID" type="email" required />
+          </div>
+          <div>
+            <label for="auditType">6. WHICH AUDIT YOU ARE INTERESTED IN? *</label>
+            <select id="auditType" name="AUDIT INTEREST" required>
+              <option value="" disabled selected>Select an option</option>
+              <option>DETAILED ENERGY AUDIT</option>
+              <option>ELECTRICAL SAFETY AUDIT</option>
+              <option>COMPRESSED AIR AUDIT</option>
+              <option>WATER AUDIT</option>
+              <option>THERMOGRAPHY AUDIT</option>
+              <option>GHG ACCOUNTING & VERIFICATION</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="address">3. COMPANY ADDRESS *</label>
+          <textarea id="address" name="COMPANY ADDRESS" required></textarea>
+        </div>
+
+        <div>
+          <label>7. ARE YOU INTERESTED FOR WALK THROUGH AUDIT? *</label>
+          <div class="radios">
+            <label><input type="radio" name="WALK THROUGH AUDIT" value="YES" required /> YES</label>
+            <label><input type="radio" name="WALK THROUGH AUDIT" value="NO" /> NO</label>
+            <label><input type="radio" name="WALK THROUGH AUDIT" value="MAY BE" /> MAY BE</label>
+          </div>
+        </div>
+
+        <div>
+          <label for="additionalInfo">8. ADDITIONAL INFORMATION (OPTIONAL)</label>
+          <textarea id="additionalInfo" name="ADDITIONAL INFORMATION (OPTIONAL)" placeholder="Any extra context, constraints, or questions…"></textarea>
+        </div>
+
+        <div class="actions-form">
+          <button type="button" class="btn ghost" id="clearBtn">Clear</button>
+          <button type="submit" class="btn primary">Submit</button>
+        </div>
+
+        <div id="ok" class="ok">Thanks! Your email draft has opened. Please press Send.</div>
+        <div id="err" class="err">Couldn’t open your email client. Please email us directly.</div>
+
+        <input type="hidden" id="formspreeId" value="">
+        <input type="hidden" id="receiverEmail" value="ipsitadash1405@gmail.com">
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SCRIPTS ===== -->
+<script>
+  // Modal open/close
+  const modal = document.getElementById('modal');
+  const openFormBtn = document.getElementById('openForm');
+  const closeFormBtn = document.getElementById('closeForm');
+
+  openFormBtn.addEventListener('click', (e)=>{
+    e.preventDefault();
+    modal.style.display='flex';
+    document.body.style.overflow='hidden';
+  });
+  function closeForm(){
+    modal.style.display='none';
+    document.body.style.overflow='';
+  }
+  closeFormBtn.addEventListener('click', closeForm);
+  modal.addEventListener('click', (e)=>{ if(e.target === modal) closeForm(); });
+
+  // Submit: optional Formspree then mailto fallback
+  const form = document.getElementById('assessmentForm');
+  const ok = document.getElementById('ok');
+  const err = document.getElementById('err');
+  document.getElementById('clearBtn').addEventListener('click', ()=> form.reset());
+
+  form.addEventListener('submit', async (e)=>{
+    e.preventDefault();
+    ok.style.display='none'; err.style.display='none';
+    const data = new FormData(form);
+    const lines = [
+      'COMPANY NAME: ' + (data.get('COMPANY NAME')||''),
+      'NAME OF THE PERSON: ' + (data.get('NAME OF THE PERSON')||''),
+      'COMPANY ADDRESS: ' + (data.get('COMPANY ADDRESS')||''),
+      'CONTACT NUMBER: ' + (data.get('CONTACT NUMBER')||''),
+      'EMAIL ID: ' + (data.get('EMAIL ID')||''),
+      'AUDIT INTEREST: ' + (data.get('AUDIT INTEREST')||''),
+      'WALK THROUGH AUDIT: ' + (data.get('WALK THROUGH AUDIT')||''),
+      'ADDITIONAL INFORMATION: ' + (data.get('ADDITIONAL INFORMATION (OPTIONAL)')||'')
+    ];
+
+    const formspreeId = document.getElementById('formspreeId').value.trim();
+    if(formspreeId){
+      try{
+        const resp = await fetch(`https://formspree.io/f/${formspreeId}`, {
+          method:'POST', headers:{ 'Accept':'application/json' },
+          body: new URLSearchParams({
+            'COMPANY NAME': data.get('COMPANY NAME'),
+            'NAME OF THE PERSON': data.get('NAME OF THE PERSON'),
+            'COMPANY ADDRESS': data.get('COMPANY ADDRESS'),
+            'CONTACT NUMBER': data.get('CONTACT NUMBER'),
+            'EMAIL ID': data.get('EMAIL ID'),
+            'AUDIT INTEREST': data.get('AUDIT INTEREST'),
+            'WALK THROUGH AUDIT': data.get('WALK THROUGH AUDIT'),
+            'ADDITIONAL INFORMATION (OPTIONAL)': data.get('ADDITIONAL INFORMATION (OPTIONAL)')
+          })
+        });
+        if(resp.ok){
+          ok.style.display='block'; form.reset(); return;
+        }
+      }catch(ex){ /* fall through to mailto */ }
+    }
+
+    const to = document.getElementById('receiverEmail').value || 'ieac@iitb.ac.in';
+    const subject = encodeURIComponent('IEAC – Apply for Assessment');
+    const body = encodeURIComponent(lines.join('\n'));
+    window.location.href = `mailto:${to}?subject=${subject}&body=${body}`;
+    ok.style.display='block';
+  });
+</script>
+
+<!-- ===== COUNT-UP (25s, Indian commas, prefix/suffix) ===== -->
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const formatIndian = (num, decimals=0) => {
+    const parts = Number(num).toFixed(decimals).split(".");
+    let x = parts[0], last3 = x.slice(-3), other = x.slice(0,-3);
+    const formatted = (other ? other.replace(/\B(?=(\d{2})+(?!\d))/g, ",") + (last3 ? "," : "") : "") + last3;
+    return parts[1] ? formatted + "." + parts[1] : formatted;
+  };
+  const animateCount = (el) => {
+    const target = parseFloat(el.dataset.target);
+    const duration = 25000;
+    const decimals = parseInt(el.dataset.decimals || "0");
+    const prefix = el.dataset.prefix || "";
+    const suffix = el.dataset.suffix || "";
+    const startVal = 0;
+    const start = performance.now();
+    function step(now){
+      const t = Math.min((now - start) / duration, 1);
+      const eased = t*t*t*(t*(6*t - 15) + 10); // smootherstep
+      const val = startVal + (target - startVal) * eased;
+      el.textContent = prefix + formatIndian(val, decimals) + suffix;
+      if(t < 1) requestAnimationFrame(step);
+      else el.textContent = prefix + formatIndian(target, decimals) + suffix;
+    }
+    requestAnimationFrame(step);
+  };
+  const counters = document.querySelectorAll(".count");
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        animateCount(entry.target);
+        io.unobserve(entry.target);
+      }
+    });
+  },{threshold:.4});
+  counters.forEach(c=>io.observe(c));
+});
+</script>
+
+</body>
+</html>
+

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>India Centers Map</title>
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<style>
+  body { margin:0; font-family: Arial, Helvetica, sans-serif; background:#f3f7fb; }
+  #map { height: 90vh; width: 100%; }
+  h2 { text-align:center; color:#0b3d73; margin:10px 0; }
+</style>
+</head>
+<body>
+<h2>India Centers Map</h2>
+<div id="map"></div>
+
+<script>
+// Initialize map
+const map = L.map('map').setView([22.5,79], 5);
+
+// India polygon style
+function indiaStyle() {
+  return {
+    color: "#e09e3a",
+    weight: 1,
+    fillColor: "#f6b774",
+    fillOpacity: 0.7
+  };
+}
+
+// Load India GeoJSON outline (states)
+fetch("https://raw.githubusercontent.com/geohacker/india/master/india-states.geojson")
+  .then(r => r.json())
+  .then(geo => {
+    const indiaLayer = L.geoJSON(geo, { style: indiaStyle }).addTo(map);
+    map.fitBounds(indiaLayer.getBounds(), { padding:[20,20] });
+  })
+  .catch(err => console.error("GeoJSON load failed:", err));
+
+// Green marker icon
+const pin = L.icon({
+  iconUrl: "https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-green.png",
+  shadowUrl: "https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png",
+  iconSize: [25,41],
+  iconAnchor: [12,41],
+  popupAnchor: [1,-34],
+  shadowSize: [41,41]
+});
+
+// Example IIT centers
+const centers = [
+  { name:"IIT Bombay",     lat:19.131, lon:72.916 },
+  { name:"IIT Gandhinagar",lat:23.214, lon:72.684 },
+  { name:"IIT Indore",     lat:22.521, lon:75.921 },
+  { name:"IIT Hyderabad",  lat:17.594, lon:78.123 },
+  { name:"IIT Madras",     lat:12.991, lon:80.233 },
+  { name:"IIT Kanpur",     lat:26.512, lon:80.232 },
+  { name:"IIT Jodhpur",    lat:26.470, lon:73.113 },
+  { name:"IIT Ropar",      lat:30.967, lon:76.536 },
+  { name:"IIT Kharagpur",  lat:22.314, lon:87.310 },
+  { name:"IIT Guwahati",   lat:26.190, lon:91.691 }
+];
+
+// Add markers
+centers.forEach(c => {
+  L.marker([c.lat, c.lon], { icon: pin })
+    .addTo(map)
+    .bindPopup(`<b>${c.name}</b>`);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Events & Activities – IEAC IIT Bombay</title>
+
+<style>
+  :root{
+    --ink:#0b3d73; --accent:#1e8d3a; --muted:#475569; --line:#e9edf3; --brand:#eef6ff;
+    --maxw:1100px; --pad:clamp(10px,2.2vw,18px); --r:16px;
+
+    /* badge + logo sizes locked to match About page */
+    --badgew:260px;     /* white card width */
+    --badgeh:112px;     /* white card height */
+    --logoh:72px;       /* logo image height */
+  }
+
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{font:400 16px/1.65 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#1f2937;background:#fff}
+  a{color:inherit; text-decoration:none}
+  img{max-width:100%; display:block}
+
+  /* ===== NAV (IDENTICAL TO EVENTS; IEAC logo only) ===== */
+  .nav{border-bottom:1px solid var(--line); background:#fff; position:sticky; top:0; z-index:30}
+  .nav .row{max-width:1000px; margin:0 auto; padding:10px var(--pad); display:flex; align-items:center; gap:14px}
+  .nav .brand{display:flex; align-items:center; gap:12px}
+  .nav .brand img.ieac{height:52px; width:auto; object-fit:contain; image-rendering:-webkit-optimize-contrast}
+  .links{margin-left:auto; display:flex; gap:20px; font-weight:800; color:#334155}
+  .links a:hover,.links a.active{color:var(--ink)}
+  @media (max-width:820px){ .links{gap:16px; font-weight:700} }
+  @media (max-width:680px){ .links{display:none} }
+
+  /* ===== TITLE BAND (IDENTICAL TO EVENTS) ===== */
+  .infobar{background:var(--brand); border-bottom:1px solid var(--line)}
+  .infobar .row{
+    max-width:var(--maxw); margin:0 auto; padding:12px var(--pad);
+    display:grid; grid-template-columns:minmax(120px,1fr) auto minmax(120px,1fr);
+    align-items:center; gap:18px;
+  }
+  .logo-badge{
+    background:#fff; border-radius:14px; padding:10px 12px;
+    box-shadow:0 8px 18px rgba(0,0,0,.08); /* no colored border – matches Events */
+    display:flex; justify-content:center;
+  }
+  .logo{height:72px}
+  .title{text-align:center; line-height:1.2}
+  .title .main{
+    font-weight:900; color:var(--ink);
+    font-size:clamp(26px,3.2vw,36px); /* same as Events */
+    white-space:nowrap;
+  }
+  .title .sub{
+    margin-top:6px; color:var(--accent); font-weight:800;
+    font-size:clamp(16px,2.3vw,22px); /* same as Events */
+  }
+  @media (max-width:760px){
+    .infobar .row{grid-template-columns:1fr; text-align:center}
+    .logo-badge{justify-self:center}
+    .title .main{white-space:normal}
+  }
+  /* ===== page container + filters ===== */
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:12px var(--pad)}
+  .filters{display:grid; grid-template-columns:1fr 180px 160px auto; gap:12px; margin:10px 0 8px}
+  .input,.select,.btn{border:1px solid var(--line); border-radius:12px; padding:10px 12px; background:#fff}
+  .input{outline:none}
+  .select{appearance:none; background-image:linear-gradient(45deg,transparent 50%,#64748b 50%),linear-gradient(135deg,#64748b 50%,transparent 50%);
+          background-position:right 12px top 16px,right 6px top 16px; background-size:6px 6px,6px 6px; background-repeat:no-repeat}
+  .btn{background:#0b3d73; color:#fff; font-weight:800; cursor:pointer}
+  .btn:disabled{opacity:.5; cursor:default}
+  @media (max-width:760px){ .filters{grid-template-columns:1fr 1fr; grid-auto-rows:min-content} }
+
+  /* ===== year rail + stack ===== */
+  .page{display:grid; grid-template-columns:120px 1fr; gap:16px}
+  .year-rail{position:relative}
+  .year{position:sticky; top:96px; font:900 clamp(22px,4.2vw,34px)/1.1 system-ui; color:#0b3d73}
+  .stack{display:flex; flex-direction:column; gap:20px}
+
+  /* ===== event card ===== */
+  .card{background:#fff; border:1px solid var(--line); border-radius:18px; padding:18px; box-shadow:0 6px 18px rgba(2,8,23,.06)}
+  .eyebrow{display:inline-flex; gap:10px; align-items:center; color:#64748b; font-weight:700; font-size:.92rem}
+  .badge{background:#e6eefc; color:#0b3d73; border-radius:999px; padding:4px 10px; font-weight:800}
+  h3{margin:6px 0 8px; font:900 20px/1.25 system-ui; color:#0f172a}
+  p{margin:0 0 10px; color:#374151}
+
+  /* ===== uniform photos ===== */
+  .shots{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:10px}
+  .shot{width:100%; aspect-ratio:16/9; border-radius:12px; overflow:hidden; border:1px solid #e8ecf2}
+  .shot img{width:100%; height:100%; object-fit:cover; transition:transform .25s ease; cursor:pointer}
+  .shot img:hover{transform:scale(1.03)}
+  @media (max-width:900px){ .shots{grid-template-columns:repeat(2,1fr)} }
+  @media (max-width:560px){ .shots{grid-template-columns:1fr} }
+
+  /* ===== lightbox ===== */
+  .lb{position:fixed; inset:0; background:rgba(2,8,23,.8); display:none; align-items:center; justify-content:center; z-index:9999}
+  .lb.show{display:flex}
+  .lb img{max-width:min(96vw,1200px); max-height:86vh; border-radius:12px; box-shadow:0 20px 60px rgba(0,0,0,.5)}
+  .lb .x{position:absolute; top:14px; right:14px; width:38px; height:38px; border-radius:50%;
+         background:#fff; border:1px solid #e5e7eb; display:grid; place-items:center; font-weight:900; cursor:pointer}
+
+  /* ===== contact (same style as About) ===== */
+  .contact-wrap{margin:32px 0 60px; padding:22px 18px; background:#fff; border-radius:14px; box-shadow:0 8px 22px rgba(2,8,20,.06)}
+  .contact-head{display:flex; align-items:baseline; gap:10px; margin-bottom:8px}
+  .contact-head h2{margin:0; color:#d97706; font-weight:900; font-size:clamp(18px,2.2vw,22px)}
+  .contact-sub{margin:0 0 14px; color:#374151; font-weight:600}
+  .contact-grid{display:grid; grid-template-columns:1.35fr .65fr; gap:16px; align-items:stretch}
+  .map-iframe{width:100%; height:100%; min-height:420px; border:0; border-radius:10px; box-shadow:0 6px 14px rgba(0,0,0,.08)}
+  .contact-card{background:#fff; border:1px solid #eef2f7; border-radius:12px; padding:14px; height:100%; display:flex; flex-direction:column; justify-content:center}
+  .contact-item{display:flex; gap:10px; margin:10px 0; align-items:flex-start}
+  .contact-ico{font-size:20px; line-height:1; margin-top:2px}
+  .contact-item strong{display:block; color:#0b3d73}
+  .contact-item a{color:#2563eb}
+  @media (max-width:640px){ .contact-grid{grid-template-columns:1fr} .map-iframe{min-height:280px} .contact-card{height:auto; justify-content:flex-start} }
+</style>
+</head>
+<body>
+
+<!-- ===== NAV ===== -->
+<nav class="nav" aria-label="Primary">
+  <div class="row">
+    <div class="brand">
+      <img class="ieac" src="image/Ieac.jpeg" alt="IEAC">
+    </div>
+    <div class="links">
+      <a href="index.html">Home</a>
+      <a class="active" href="about.html">About</a>
+      <a href="services.html">Services</a>
+      <a href="events.html">Events</a>
+      <a href="ourreach.html">Our Reach</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ===== TITLE BAND (exactly like About) ===== -->
+<section class="infobar" role="banner">
+  <div class="row">
+    <div class="logo-badge"><img class="logo" src="image/Ieac.jpeg" alt="IEAC logo"></div>
+    <div class="title">
+      <div class="main">Industrial Energy Assessment Cell (IEAC)</div>
+      <div class="sub">Indian Institute of Technology Bombay</div>
+    </div>
+    <div class="logo-badge"><img class="logo" src="image/iitb.jpg" alt="IIT Bombay logo"></div>
+  </div>
+</section>
+
+<main class="wrap">
+
+  <!-- Filters -->
+  <div class="filters" role="region" aria-label="Filters">
+    <input id="q" class="input" type="search" placeholder="Search title, venue, description…">
+    <select id="type" class="select">
+      <option value="">All Types</option>
+      <option>Exhibition</option><option>Presentation</option><option>Meeting</option>
+      <option>Expo</option><option>Training</option><option>Workshop</option><option>Seminar</option>
+    </select>
+    <select id="year" class="select">
+      <option value="">All Years</option>
+      <option>2025</option><option>2024</option><option>2023</option>
+    </select>
+    <button id="reset" class="btn" type="button">Reset</button>
+  </div>
+
+  <!-- === 2025 === -->
+  <section class="page" data-year="2025">
+    <aside class="year-rail"><div class="year">2025</div></aside>
+    <div class="stack">
+
+      <!-- World of Concrete India – 2025 -->
+      <article class="card" data-type="Exhibition" data-text="World of Concrete India WOC Bombay Exhibition Centre ZGSPL MELICA construction materials energy efficient">
+        <div class="eyebrow"><span class="badge">Exhibition</span> • <span>September 2025</span> • <span>Bombay Exhibition Centre</span></div>
+        <h3>World of Concrete India – 2025</h3>
+        <p>As a <b>joint initiative of IEAC-IIT Bombay and ZGSPL-MELICA</b>, the team participated in the <b>World of Concrete India 2025 Exhibition</b>, showcasing innovations in construction materials and promoting energy-efficient, sustainable practices.</p>
+        <div class="shots">
+          <figure class="shot"><img src="IEAC_event_photos_JPG/event_photo_22.jpg" alt="WOC India – team"></figure>
+          <figure class="shot"><img src="IEAC_event_photos_JPG/event_photo_24.jpg" alt="WOC India – booth"></figure>
+          <div class="shot" style="visibility:hidden"></div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- === 2024 === -->
+  <section class="page" data-year="2024">
+    <aside class="year-rail"><div class="year">2024</div></aside>
+    <div class="stack">
+
+      <!-- TechConnect -->
+      <article class="card" data-type="Exhibition" data-text="TechConnect IIT Bombay industry academia">
+        <div class="eyebrow"><span class="badge">Exhibition</span> • <span>2024</span> • <span>IIT Bombay</span></div>
+        <h3>TechConnect 2024 – IIT Bombay</h3>
+        <p>Participated in <b>TechConnect 2024</b>, a platform for innovators and researchers to share insights and explore collaboration in energy &amp; sustainability solutions.</p>
+        <div class="shots">
+          <figure class="shot"><img src="IEAC_event_photos_JPG/event_photo_18.jpg" alt="TechConnect interactions"></figure>
+          <figure class="shot"><img src="IEAC_event_photos_JPG/event_photo_19.jpg" alt="TechConnect group"></figure>
+          <div class="shot" style="visibility:hidden"></div>
+        </div>
+      </article>
+
+      <!-- Energy Day -->
+      <article class="card" data-type="Presentation" data-text="Energy Day KISEM audits case studies D ESE">
+        <div class="eyebrow"><span class="badge">Presentation</span> • <span>2024</span> • <span>IIT Bombay</span></div>
+        <h3>Energy Day 2024</h3>
+        <p>Detailed <b>KISEM</b> audit case studies, key findings, and energy-saving opportunities presented to students and researchers.</p>
+        <div class="shots">
+          <figure class="shot"><img src="IEAC_event_photos_JPG/event_photo_16.jpg" alt="Energy Day posters"></figure>
+          <figure class="shot"><img src="IEAC_event_photos_JPG/event_photo_17.jpg" alt="Energy Day session"></figure>
+          <div class="shot" style="visibility:hidden"></div>
+        </div>
+      </article>
+
+      <!-- Sustainability Synergy -->
+      <article class="card" data-type="Meeting" data-text="Sustainability synergy meeting campus efficiency collaboration">
+        <div class="eyebrow"><span class="badge">Meeting</span> • <span>Nov 2024</span> • <span>IIT Bombay</span></div>
+        <h3>Sustainability Synergy Meeting</h3>
+        <p>Shared achievements and collaboration opportunities under KISEM; reinforced the importance of teamwork for a sustainable campus.</p>
+        <div class="shots">
+          <figure class="shot"><img src="IEAC_event_photos_JPG/event_photo_20.jpg" alt="Sustainability synergy"></figure>
+          <div class="shot" style="visibility:hidden"></div>
+          <div class="shot" style="visibility:hidden"></div>
+        </div>
+      </article>
+
+      <!-- AIIFA Steelex -->
+      <article class="card" data-type="Expo" data-text="AIIFA STEELEX steel industry expo energy assessment">
+        <div class="eyebrow"><span class="badge">Expo</span> • <span>2024</span> • <span>Bombay Exhibition Centre</span></div>
+        <h3>AIIFA STEELEX 2024</h3>
+        <p>Represented <b>KISEM-IEAC</b> at India’s largest steel industry expo; exchanges on innovative energy-efficiency solutions.</p>
+        <div class="shots">
+          <figure class="shot"><img src="IEAC_event_photos_JPG/event_photo_21.jpg" alt="Steelex presentation"></figure>
+          <div class="shot" style="visibility:hidden"></div>
+          <div class="shot" style="visibility:hidden"></div>
+        </div>
+      </article>
+
+      <!-- Training – ICM / Offset -->
+      <article class="card" data-type="Training" data-text="Stakeholder consultation Offset Mechanism India Carbon Market BEE">
+        <div class="eyebrow"><span class="badge">Training</span> • <span>2024</span> • <span>Organized by BEE</span></div>
+        <h3>Training Program – 2024</h3>
+        <p>Stakeholder consultation on <b>Offset Mechanism</b> and workshop on the <b>India Carbon Market</b> (BEE).</p>
+        <div class="shots">
+          <figure class="shot"><img src="IEAC_event_photos_JPG/event_photo_15.jpg" alt="ICM workshop"></figure>
+          <div class="shot" style="visibility:hidden"></div>
+          <div class="shot" style="visibility:hidden"></div>
+        </div>
+      </article>
+
+      <!-- Training – Retrofit manuals -->
+      <article class="card" data-type="Training" data-text="Energy efficient retrofit manuals BEE buildings">
+        <div class="eyebrow"><span class="badge">Training</span> • <span>2024</span> • <span>Organized by BEE</span></div>
+        <h3>Training Program – 2024</h3>
+        <p>Half-day program on <b>manuals for energy-efficient retrofitting of existing buildings</b> (BEE).</p>
+        <div class="shots">
+          <figure class="shot"><img src="IEAC_event_photos_JPG/event_photo_14.jpg" alt="Retrofit manuals"></figure>
+          <div class="shot" style="visibility:hidden"></div>
+          <div class="shot" style="visibility:hidden"></div>
+        </div>
+      </article>
+
+      <!-- Pharma Training -->
+      <article class="card" data-type="Training" data-text="Energy conservation pharma Energetic Consulting Pvt Ltd">
+        <div class="eyebrow"><span class="badge">Training</span> • <span>2024</span> • <span>Energetic Consulting Pvt. Ltd.</span></div>
+        <h3>Training – Energy Conservation in Pharma Industries</h3>
+        <p>Specialized workshop on energy-saving opportunities and best practices for the pharmaceutical sector.</p>
+        <div class="shots">
+          <figure class="shot"><img src="IEAC_event_photos_JPG/event_photo_11.jpg" alt="Pharma – certificate"></figure>
+          <figure class="shot"><img src="IEAC_event_photos_JPG/event_photo_13.jpg" alt="Pharma – group"></figure>
+          <div class="shot" style="visibility:hidden"></div>
+        </div>
+      </article>
+
+      <!-- Forbes Marshall -->
+      <article class="card" data-type="Training" data-text="Forbes Marshall Steam Engineering Energy Conservation Pune">
+        <div class="eyebrow"><span class="badge">Training</span> • <span>Aug 2024</span> • <span>Pune, Maharashtra</span></div>
+        <h3>Training Program – August 2024 (Forbes Marshall)</h3>
+        <p>Certification on <b>Steam Engineering &amp; Energy Conservation</b> – generation &amp; boilers, distribution, utilization, condensate/flash recovery, and steam trapping.</p>
+        <div class="shots">
+          <figure class="shot"><img src="IEAC_event_photos_JPG/event_photo_09.jpg" alt="Forbes Marshall – certificate"></figure>
+          <figure class="shot"><img src="IEAC_event_photos_JPG/event_photo_10.jpg" alt="Forbes Marshall – participants"></figure>
+          <div class="shot" style="visibility:hidden"></div>
+        </div>
+      </article>
+
+      <!-- Student Workshop -->
+      <article class="card" data-type="Workshop" data-text="Student workshop IIT Bombay instruments field visit">
+        <div class="eyebrow"><span class="badge">Workshop</span> • <span>Aug 2024</span> • <span>IIT Bombay</span></div>
+        <h3>Student Workshop at IIT Bombay – 2024</h3>
+        <p>Hands-on training for 25+ students with energy data instruments and real-world assessment exposure.</p>
+        <div class="shots">
+          <figure class="shot"><img src="IEAC_event_photos_JPG/event_photo_07.jpg" alt="Workshop instruments"></figure>
+          <figure class="shot"><img src="IEAC_event_photos_JPG/event_photo_08.jpg" alt="Workshop classroom"></figure>
+          <div class="shot" style="visibility:hidden"></div>
+        </div>
+      </article>
+
+      <!-- TBIA Seminar -->
+      <article class="card" data-type="Seminar" data-text="TBIA Thane Belapur Zara Globe Solution energy efficiency products">
+        <div class="eyebrow"><span class="badge">Seminar</span> • <span>7 Mar 2024</span> • <span>Thane-Belapur Industrial Association</span></div>
+        <h3>Seminar @ TBIA – 7th March 2024</h3>
+        <p>Half-day program with <b>Zara Globe Solution Pvt. Ltd.</b> on improving energy performance using modern solutions.</p>
+        <div class="shots">
+          <figure class="shot"><img src="IEAC_event_photos_JPG/event_photo_04.jpg" alt="TBIA session"></figure>
+          <figure class="shot"><img src="IEAC_event_photos_JPG/event_photo_05.jpg" alt="TBIA speaker"></figure>
+          <figure class="shot"><img src="IEAC_event_photos_JPG/event_photo_06.jpg" alt="TBIA discussion"></figure>
+        </div>
+      </article>
+
+      <!-- Energy Mgmt Course Seminar -->
+      <article class="card" data-type="Seminar" data-text="Energy Management Course IIT Bombay case studies Q&A fundamentals assessment">
+        <div class="eyebrow"><span class="badge">Seminar</span> • <span>2024</span> • <span>IIT Bombay</span></div>
+        <h3>Seminar for Energy Management Course Students – 2024</h3>
+        <p>Three-hour seminar covering case studies, fundamentals of energy efficiency, and assessment practices with Q&amp;A.</p>
+        <div class="shots">
+          <figure class="shot"><img src="IEAC_event_photos_JPG/event_photo_27.jpg" alt="Course seminar"></figure>
+          <div class="shot" style="visibility:hidden"></div>
+          <div class="shot" style="visibility:hidden"></div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- === 2023 === -->
+  <section class="page" data-year="2023">
+    <aside class="year-rail"><div class="year">2023</div></aside>
+    <div class="stack">
+
+      <!-- SVIMS Wadala -->
+      <article class="card" data-type="Seminar" data-text="SVIMS Wadala Energy Management seminar Master of Management">
+        <div class="eyebrow"><span class="badge">Seminar</span> • <span>30 Aug 2023</span> • <span>SVIMS, Wadala</span></div>
+        <h3>Seminar at Sir M. Visvesvaraya Institute of Management Studies, Wadala</h3>
+        <p>Three-hour seminar on core concepts of energy efficiency, assessment techniques, and sustainable management.</p>
+        <div class="shots">
+          <figure class="shot"><img src="IEAC_event_photos_JPG/event_photo_03.jpg" alt="SVIMS welcome"></figure>
+          <figure class="shot"><img src="IEAC_event_photos_JPG/event_photo_02.jpg" alt="SVIMS audience"></figure>
+          <figure class="shot"><img src="IEAC_event_photos_JPG/event_photo_28.jpg" alt="SVIMS slide"></figure>
+          <figure class="shot"><img src="IEAC_event_photos_JPG/event_photo_29.jpg" alt="SVIMS board"></figure>
+        </div>
+      </article>
+
+      <!-- CMIA training -->
+      <article class="card" data-type="Training" data-text="CMIA MSME practices awareness operational efficiency Sambhaji Nagar">
+        <div class="eyebrow"><span class="badge">Training Program</span> • <span>15 Feb 2023</span> • <span>Chhatrapati Sambhaji Nagar</span></div>
+        <h3>CMIA Training</h3>
+        <p>Half-day training on essential MSME practices to enhance awareness, operational efficiency, and sustainable growth.</p>
+        <div class="shots">
+          <figure class="shot"><img src="IEAC_event_photos_JPG/event_photo_25.jpg" alt="CMIA session"></figure>
+          <figure class="shot"><img src="IEAC_event_photos_JPG/event_photo_26.jpg" alt="CMIA participants"></figure>
+          <div class="shot" style="visibility:hidden"></div>
+        </div>
+      </article>
+
+      <!-- KISEM Workshop -->
+      <article class="card" data-type="Workshop" data-text="Phase-1 annual workshop insights strategies innovations partnerships Jan 2023">
+        <div class="eyebrow"><span class="badge">Workshop</span> • <span>Jan 2023</span> • <span>IIT Bombay</span></div>
+        <h3>KISEM IIT Bombay Workshop 2022–2023</h3>
+        <p>Phase-1 annual workshop to share insights, review progress, discuss strategies, showcase innovations, and strengthen partnerships.</p>
+        <div class="shots">
+          <figure class="shot"><img src="IEAC_event_photos_JPG/event_photo_01.jpg" alt="Workshop group"></figure>
+          <figure class="shot"><img src="IEAC_event_photos_JPG/event_photo_23.jpg" alt="Workshop roundtable"></figure>
+          <figure class="shot"><img src="IEAC_event_photos_JPG/event_photo_12.jpg" alt="Workshop panel"></figure>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ===== GET IN TOUCH ===== -->
+  <section id="contact" class="contact-wrap" aria-labelledby="contact-heading">
+    <div class="contact-head"><h2 id="contact-heading">Get in Touch</h2></div>
+    <p class="contact-sub">Please feel free to contact us</p>
+
+    <div class="contact-grid">
+      <div>
+        <iframe
+          class="map-iframe"
+          title="IEAC – IIT Bombay (Pinned)"
+          src="https://www.google.com/maps?q=19.13148,72.91886&z=18&t=m&output=embed"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+
+      <aside class="contact-card" aria-label="Contact details">
+        <div class="contact-item">
+          <span class="contact-ico"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 2c-3.9 0-7 3.1-7 7 0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg></span>
+          <div>
+            <strong>Address</strong>
+            Room No-601, Industrial Energy Assessment Cell (IEAC),<br>
+            Department of Energy Science and Engineering,<br>
+            IIT Bombay, Powai, Mumbai – 400076<br>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <span class="contact-ico"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M20 4H4a2 2 0 0 0-2 2v1l10 6 10-6V6a2 2 0 0 0-2-2zm0 5.2-8 4.8-8-4.8V18a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9.2z"/></svg></span>
+          <div>
+            <strong>Email</strong>
+            <a href="mailto:ieac@iitb.ac.in">ieac@iitb.ac.in</a><br>
+            <a href="mailto:ieac.iitb@gmail.com">ieac.iitb@gmail.com</a>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <span class="contact-ico"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1.1-.3 1.2.4 2.5.6 3.9.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.4 21 3 13.6 3 4c0-.6.4-1 1-1h2.5c.6 0 1 .4 1 1 0 1.4.2 2.7.6 3.9.1.4 0 .8-.3 1.1l-2.2 2.2z"/></svg></span>
+          <div>
+            <strong>Phone</strong>
+            <a href="tel:+912221593504">+91 22 2159 3504</a><br>
+            <a href="tel:+919447407201">+91 94474 07201</a>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <span class="contact-ico" style="color:#0a66c2">
+            <svg viewBox="0 0 24 24" width="20" height="20"><path d="M4.98 3.5C4.98 4.88 3.86 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.5 8h4V23h-4V8zM8 8h3.8v2.05h.05c.53-1 1.82-2.05 3.75-2.05 4 0 4.74 2.63 4.74 6.05V23h-4v-6.64c0-1.58-.03-3.61-2.2-3.61-2.2 0-2.53 1.72-2.53 3.5V23h-4V8z" fill="currentColor"/></svg>
+          </span>
+          <div>
+            <strong>LinkedIn</strong>
+            <a href="https://www.linkedin.com/company/industrial-energy-assessment-cell-ieac/" target="_blank" rel="noopener">
+              Industrial Energy Assessment Cell – IEAC
+            </a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+</main>
+
+<!-- Lightbox -->
+<div id="lb" class="lb" aria-hidden="true">
+  <button class="x" aria-label="Close">✕</button>
+  <img alt="">
+</div>
+
+<script>
+  // --- Search & Filters ---
+  const Q=document.getElementById('q'), TYPE=document.getElementById('type'), YEAR=document.getElementById('year'), RESET=document.getElementById('reset');
+  const CARDS=[...document.querySelectorAll('.card')], SECTIONS=[...document.querySelectorAll('.page')];
+
+  function applyFilters(){
+    const q=(Q.value||"").toLowerCase().trim(), t=TYPE.value, y=YEAR.value;
+    CARDS.forEach(c=>{
+      const okT=!t || c.dataset.type===t;
+      const okQ=!q || (c.dataset.text||"").toLowerCase().includes(q) || c.querySelector('h3').textContent.toLowerCase().includes(q);
+      const okY=!y || c.closest('.page').dataset.year===y;
+      c.style.display = (okT && okQ && okY) ? "" : "none";
+    });
+    // hide whole year if empty
+    SECTIONS.forEach(s=>{
+      const any=[...s.querySelectorAll('.card')].some(el=>el.style.display!=='none');
+      s.style.display = any ? "" : "none";
+    });
+  }
+  [Q,TYPE,YEAR].forEach(el=>el.addEventListener('input', applyFilters));
+  RESET.addEventListener('click', ()=>{Q.value='';TYPE.value='';YEAR.value='';applyFilters();});
+  applyFilters();
+
+  // --- Lightbox ---
+  const lb=document.getElementById('lb'), lbImg=lb.querySelector('img'), lbClose=lb.querySelector('.x');
+  document.addEventListener('click', e=>{
+    const img=e.target.closest('.shot img');
+    if(img){ lbImg.src=img.src; lbImg.alt=img.alt||""; lb.classList.add('show'); lb.setAttribute('aria-hidden','false'); document.body.style.overflow='hidden'; }
+    if(e.target===lb || e.target===lbClose){ lb.classList.remove('show'); lb.setAttribute('aria-hidden','true'); document.body.style.overflow=''; }
+  });
+  document.addEventListener('keydown', e=>{ if(e.key==='Escape' && lb.classList.contains('show')){ lb.classList.remove('show'); document.body.style.overflow=''; }});
+</script>
+
+</body>
+</html>
